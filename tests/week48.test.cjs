@@ -17,7 +17,7 @@ async function page(hash='#start',seed={}){
 test('W48 integrates into shared navigation and every activity loads without script errors',async()=>{
  const p=await page();try{
   assert.equal(p.d.querySelectorAll('atelier-lernweg a').length,6);
-  assert.equal(p.w.FRANZ_MODULES.filter(m=>m.status==='current')[0].week,48);
+  assert.equal(p.w.FRANZ_MODULES.find(m=>m.week===48).status,'previous');
   for(const route of ['vorbereitung','test','verben','verben/formen','verben/erkennen','verben/tabelle','verben/bedeutung','verben/uebersicht','pause','pause/raetsel','pause/comic','pause/musik','kalender','kalender/partner','projekt','projekt/formate','projekt/beispiele','projekt/beispiel/film','projekt/beispiel/chatstory','projekt/plan','projekt/kriterien','abschluss','material','training','lernstand','lernziele']){await p.go('#'+route);assert.ok(p.d.querySelector('main h1'),route);}
   assert.deepEqual(p.errors,[]);
  }finally{p.close();}

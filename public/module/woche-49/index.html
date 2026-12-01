@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="de-CH" data-atelier-page data-atelier-week="49">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Woche 49 · Projektwerkstatt · Franz Lernatelier</title>
+  <meta name="description" content="Erstellen Sie zu zweit Ihren Projektplan, proben Sie den französischen Dialog und setzen Sie die erste Szene um.">
+  <link rel="stylesheet" href="../woche-47/style.css">
+  <link rel="stylesheet" href="../../assets/week-frame.css">
+  <link rel="stylesheet" href="werkstatt.css?v=1">
+  <script data-catalog-only src="../../data/modules.js?v=20261201-49"></script>
+  <script src="../../assets/week-routes.js"></script>
+  <script defer src="../woche-48/projects.js?v=20261123"></script>
+  <script defer src="../woche-48/formate.js?v=20261123-3"></script>
+  <script defer src="../../verbentrainer/data.js?v=20261125-verben"></script>
+  <script defer src="werkstatt-daten.js?v=1"></script>
+  <script defer src="werkstatt.js?v=1"></script>
+  <script defer src="../../assets/atelier-navigation.js?v=20261117-navigation"></script>
+  <script defer src="../../assets/week-frame.js?v=20261123-48"></script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt</a>
+<header data-atelier-replace><a href="../../index.html#home">Franz Lernatelier</a><img src="../woche-44/assets/BFF.png" width="100" height="40" alt="BFF Bern"></header>
+<main id="main" tabindex="-1">
+  <noscript><h1>Projektwerkstatt · Woche 49</h1><p>Öffnen Sie den <a href="material/Projektplan-W49.docx">Projektplan in Word</a> oder die <a href="material/Projektplan-W49.pdf">Druckfassung</a>. Die Schritte zeigt die <a href="material/Projektwerkstatt-W49.pdf">Präsentation</a>.</p></noscript>
+</main>
+<footer class="foot"><div><span>Franz Lernatelier · Woche 49</span><a href="#material">Ziele und Material</a><a href="../../index.html#weeks">Alle Wochen</a></div></footer>
+
+<template id="page-start">
+  <section class="wk-hero">
+    <div>
+      <p class="kicker">Französisch A2 · Woche 49 · 90 Minuten</p>
+      <h1>Vom Plan zur ersten Szene</h1>
+      <p>Ihr Team und Ihre Idee stehen. Heute schreiben Sie Ihren französischen Dialog und erproben einen Ausschnitt, in dem man Sie beide hört.</p>
+      <div class="wk-actions"><a class="btn primary" id="start-action" href="#plan">Unseren Projektplan öffnen</a><a href="#material">Das zählt beim Endprodukt</a></div>
+      <p class="wk-meta" id="start-state"></p>
+    </div>
+    <aside class="wk-sample" aria-label="Kurzes Beispiel aus einer Chatstory">
+      <h2>Eine Chatstory beginnt so</h2>
+      <p lang="fr"><b>A</b> Je suis devant le cinéma. Tu es où ?</p>
+      <p lang="fr"><b>B</b> Chez moi ! On a dit samedi !</p>
+      <small>Zwei Stimmen, ein Missverständnis. Was passiert in Ihrer Szene?</small>
+    </aside>
+  </section>
+  <atelier-lernweg></atelier-lernweg>
+  <div class="wk-note"><strong>So laufen die zwei Checks ab</strong><p>Herr Marti kommt an Ihren Platz. Halten Sie für das erste Gespräch Ihren Plan, für das zweite eine Probe von 20–30 Sekunden bereit. Bis Sie an der Reihe sind, arbeitet Ihr Team weiter.</p></div>
+</template>
+
+<template id="page-plan">
+  <header class="wk-heading"><p class="kicker">Min. 5–20 · Im Team</p><h1>Unser Projektplan</h1><p>Arbeiten Sie am selben Gerät. Öffnen Sie Ihren bisherigen Entwurf oder tragen Sie die bereits getroffene Wahl ein. Für den Ablauf genügen zuerst deutsche Stichwörter.</p></header>
+  <section class="wk-panel wk-transfer"><h2>Mit dem bisherigen Plan starten</h2>
+    <div id="previous"></div>
+    <details id="transfer"><summary>Eine gespeicherte Plandatei öffnen</summary>
+      <p>Wählen Sie die aus Woche 48 oder 49 exportierte Textdatei. Sie sehen vor der Übernahme, welcher Plan darin steht.</p>
+      <label for="import-file">Projektplan (.txt)</label><input type="file" accept=".txt,text/plain" id="import-file"><div id="import-preview" role="status"></div>
+    </details>
+    <div id="transfer-message" role="status"></div>
+  </section>
+  <div class="wk-columns"><div>
+    <section class="wk-panel"><h2>Team und gewählte Idee</h2>
+      <div class="wk-pair"><label>Teamkürzel oder Vornamen<input data-field="team" maxlength="180" placeholder="z. B. Team L &amp; N"></label><label>Arbeitstitel<input data-field="title" maxlength="180" placeholder="z. B. Le mauvais quai"></label></div>
+      <div class="wk-pair"><label>Unsere Idee<select data-field="idea"></select></label><label>Unser Format<select data-field="format"></select></label></div>
+      <label id="own-idea-row" hidden>Unsere eigene Idee in einem Satz<input data-field="ownIdea" maxlength="320"></label>
+    </section>
+    <section class="wk-panel"><h2>Was sollen andere verstehen?</h2>
+      <label>Anfang · Wer spricht? Wo oder worüber?<textarea rows="2" data-field="start" placeholder="Zwei Freunde wollen zusammen ins Kino."></textarea></label>
+      <label>Veränderung · Was erfahren oder entscheiden die beiden?<textarea rows="2" data-field="change" placeholder="Sie warten an verschiedenen Orten."></textarea></label>
+      <label>Schluss · Wie geht es aus?<textarea rows="2" data-field="ending" placeholder="Sie vereinbaren einen Treffpunkt, den beide kennen."></textarea></label>
+      <div class="wk-pair"><label>Person A · Rolle und erste Aufgabe<input data-field="roleA" placeholder="z. B. fragt nach dem Ort und richtet die Kamera ein"></label><label>Person B · Rolle und erste Aufgabe<input data-field="roleB" placeholder="z. B. klärt die Verwechslung und prüft den Ton"></label></div>
+      <label>Was brauchen wir am Platz?<input data-field="props" placeholder="z. B. zwei Stühle und ein Handy"></label>
+    </section>
+    <section class="wk-panel"><h2>Sprechen Sie den Anfang</h2><p>Schreiben Sie je einen französischen Beitrag, mit A oder B am Zeilenanfang. Hier beginnen Sie denselben Dialog, an dem Sie nachher weiterschreiben.</p>
+      <label>Unser Dialoganfang<textarea data-field="dialogue" rows="3" lang="fr" placeholder="A: …&#10;B: …"></textarea></label>
+    </section>
+  </div><aside>
+    <section class="wk-panel wk-aid"><h2>Hilfe für Ihre Idee</h2><div data-idea-help></div></section>
+    <details class="wk-panel"><summary>Ein kleiner Plan als Beispiel</summary><p><strong>Chatstory · Le mauvais jour</strong></p><ol><li>A wartet vor dem Kino.</li><li>B wartet zu Hause. Beide haben einen anderen Tag im Kopf.</li><li>Sie einigen sich auf Samstag um sechs.</li></ol><p lang="fr">A · Je suis devant le cinéma. Tu es où ?<br>B · Je suis chez moi. On a dit samedi !</p><p>Im Podcast können die drei Schritte auch eine Einstiegsfrage, eine überraschende Antwort und ein Schlussgedanke sein.</p></details>
+  </aside></div>
+  <div class="wk-actions"><a class="btn primary" href="#check-1">Zum Plancheck bei Herrn Marti</a><a href="#dialog">Schon am Dialog weiterschreiben</a></div>
+</template>
+
+<template id="page-check-1">
+  <header class="wk-heading"><p class="kicker">Min. 15–35 · Rundgang · etwa 1 Minute pro Team</p><h1>Check 1 bei Herrn Marti</h1><p>Öffnen Sie den Plan. A erklärt, was das Publikum am Anfang versteht. B erklärt, was sich ändert und wie der Beitrag endet. Sprechen Sie anschliessend je eine französische Zeile.</p></header>
+  <div class="wk-columns"><section class="wk-panel"><h2>Das zeigen wir</h2><div data-summary="plan"></div><div class="wk-example" data-excerpt></div><a href="#plan">Unseren Plan bearbeiten</a></section>
+    <section class="wk-panel wk-aid"><h2>Herr Marti hört auf zwei Dinge</h2><ol><li>Ist die Idee in 60–90 Sekunden erzählbar?</li><li>Reagiert die zweite Person hörbar auf die erste?</li></ol><p>Bis Herr Marti kommt, schreiben Sie weitere Fragen und Antworten. Bleiben Sie dazu am Platz.</p></section></div>
+  <section class="wk-panel" data-check-box="1"></section>
+  <div class="wk-actions"><a class="btn primary" href="#dialog">Am Dialog weiterarbeiten</a></div>
+</template>
+
+<template id="page-dialog">
+  <header class="wk-heading"><p class="kicker">Min. 20–45 · Schreiben und laut sprechen</p><h1>Unser französischer Dialog</h1><p>Schreiben Sie abwechselnd eine Zeile für A und B. Lesen Sie sich nach jeweils zwei Zeilen vor, was Sie geschrieben haben. Passt die Antwort zur Frage?</p></header>
+  <div class="wk-columns"><div><section class="wk-panel"><h2>Unser Gespräch</h2><p>Planen Sie etwa 10–14 Beiträge. Jede Person spricht mindestens vier Sätze, die etwas Neues erzählen, erfragen oder klären.</p>
+    <label>Dialog · pro Zeile A: oder B:<textarea data-field="dialogue" lang="fr" rows="11" placeholder="A: …&#10;B: …"></textarea></label>
+    <div class="wk-actions"><button class="btn ghost" type="button" data-line="A">Zeile für A</button><button class="btn ghost" type="button" data-line="B">Zeile für B</button></div>
+    <p data-count class="wk-meta"></p><a href="#probe">Mit unserem Text eine Sprechprobe starten →</a>
+  </section>
+  <section class="wk-panel"><h2>Unser Sprachcheck</h2><p>Lesen Sie den Dialog laut. Person A hört auf die Verben, Person B auf die Zeitangaben. Notieren Sie fünf verschiedene bekannte Verben aus Ihrem Text und zwei Zeitangaben aus verschiedenen Bereichen.</p>
+    <label>Unsere fünf Verben und zwei Zeitangaben<textarea data-field="words" rows="2" placeholder="z. B. venir → tu viens … / samedi · à six heures"></textarea></label>
+    <label class="wk-tick"><input type="checkbox" data-field="questionsChecked">Wir haben zwei Fragen gestellt und beide passend beantwortet.</label>
+    <label class="wk-tick"><input type="checkbox" data-field="spoken">Wir haben beide Rollen laut geprobt und verstehen unsere eigenen Sätze.</label>
+  </section></div><aside>
+    <section class="wk-panel wk-aid"><h2>Wenn ein Satz fehlt</h2><div data-idea-phrases></div><a href="#sprachhilfe">Fragen, Reaktionen und Verben nachschlagen</a></section>
+    <details class="wk-panel" data-level="support"><summary>Aus zwei Zeilen werden vier</summary><p lang="fr"><b>A</b> Tu viens samedi ?<br><b>B</b> Oui, mais je travaille le matin.<br><b>A</b> Alors, tu es libre à six heures ?<br><b>B</b> Oui. On se retrouve à la gare.</p><p>Ersetzen Sie Tag, Hindernis und Treffpunkt durch eigene Angaben.</p></details>
+    <details class="wk-panel" data-level="challenge"><summary>Wenn Ihr Dialog bereits flüssig klingt</summary><p>Ändern Sie eine Antwort bei der Probe. Wie kann die andere Person spontan nachfragen? Versuchen Sie <i lang="fr">Pourquoi ?</i> oder <i lang="fr">Tu veux dire que… ?</i></p></details>
+  </aside></div>
+  <div class="wk-actions"><a class="btn primary" href="#produktion">Die erste Szene umsetzen</a><a href="#check-1">Zur Rückmeldung von Herrn Marti</a></div>
+</template>
+
+<template id="page-produktion">
+  <header class="wk-heading"><p class="kicker">Min. 45–75 · Erste Umsetzung</p><h1>Eine erste Szene umsetzen</h1><p>Wählen Sie aus Ihrem Dialog 20–30 Sekunden, in denen beide sprechen. Erproben Sie genau diesen Teil mit Ihren Bildern, Gegenständen oder Stimmen.</p></header>
+  <div class="wk-columns"><div>
+    <section class="wk-panel"><label>Unser gewähltes Format<select data-field="format"></select></label><div id="format-steps"></div></section>
+    <section class="wk-panel"><h2>Unser erster Ausschnitt</h2><label>Was können wir jetzt vorspielen oder zeigen?<textarea data-field="sample" rows="2" placeholder="z. B. die ersten zwei Chatansichten mit unserem gesprochenen Missverständnis"></textarea></label>
+    <label>Wo finden wir die Datei oder Skizze wieder?<input data-field="place" placeholder="z. B. unser Projektordner, Datei Szene-01"></label></section>
+  </div><aside><section class="wk-panel wk-aid"><h2>Test mit einem Nachbarteam</h2><p>Spielen Sie den Ausschnitt einmal vor. Lassen Sie das andere Team in einem Satz sagen, was passiert ist. Fragen Sie anschliessend, welches Wort oder welche Stelle noch unklar war.</p>
+    <label>Das hat das Nachbarteam verstanden<textarea data-field="feedback" rows="3" placeholder="Die beiden wollen … Unklar war …"></textarea></label></section>
+    <details class="wk-panel"><summary>Wenn die Technik Zeit kostet</summary><p>Halten Sie zwei Skizzen oder einen Gegenstand hoch und sprechen Sie die Szene live. Ein Audioteam kann den Dialog direkt vorspielen. So erhält Herr Marti schon jetzt eine hörbare Probe.</p></details>
+  </aside></div>
+  <div class="wk-actions"><a class="btn primary" href="#check-2">Zum Probencheck bei Herrn Marti</a><a href="#dialog">Dialog anpassen</a></div>
+</template>
+
+<template id="page-check-2">
+  <header class="wk-heading"><p class="kicker">Min. 60–80 · Rundgang · 1–2 Minuten pro Team</p><h1>Check 2 bei Herrn Marti</h1><p>Spielen Sie einen Ausschnitt von <strong>insgesamt 20–30 Sekunden</strong> vor. Beide Stimmen sollen zu hören sein, live oder in Ihrer Aufnahme. Herr Marti sagt, was er verstanden hat. Vereinbaren Sie eine Stelle, die Sie direkt verbessern.</p></header>
+  <div class="wk-columns"><section class="wk-panel"><h2>Unsere Probe liegt bereit</h2><div data-summary="sample"></div><a href="#produktion">Zur Arbeitsanleitung für unser Format</a></section>
+  <section class="wk-panel wk-aid"><h2>Beim Zuhören</h2><p>Kann man beide Stimmen verstehen? Wird der Wechsel, das Problem oder die überraschende Antwort hörbar?</p><p>Während Herr Marti bei einem anderen Team ist, spielen Sie Ihren Ausschnitt einem Nachbarteam vor oder sprechen eine schwierige Stelle langsamer.</p></section></div>
+  <section class="wk-panel" data-check-box="2"></section>
+  <div class="wk-actions"><a class="btn primary" href="#sichern">Eine Stelle verbessern und sichern</a><a href="#dialog">Text gleich ändern</a></div>
+</template>
+
+<template id="page-sichern">
+  <header class="wk-heading"><p class="kicker">Min. 75–85 verbessern · Min. 85–90 sichern</p><h1>So arbeiten wir nächstes Mal weiter</h1><p>Setzen Sie einen Tipp um. Spielen Sie die Stelle nochmals mit beiden Stimmen. Speichern Sie dann den Plan und Ihren Ausschnitt so, dass beide ihn wiederfinden.</p></header>
+  <section class="wk-panel"><h2>Was ist jetzt verständlicher?</h2><div id="tip-recap"></div>
+    <label>Diese Stelle haben wir verändert<textarea data-field="improved" rows="2" placeholder="Vorher hörte man den Wochentag kaum. Jetzt betont B «samedi», und A fragt nochmals nach."></textarea></label>
+    <label>Unser nächster Handgriff · wer macht was?<textarea data-field="next" rows="2" placeholder="A zeichnet Ansicht 3 und 4. B spricht den neuen Schluss zur Probe."></textarea></label>
+    <label>Ablage der Probe oder Skizze<input data-field="place" placeholder="Ordner und Dateiname"></label>
+  </section>
+  <section class="wk-panel"><h2>Plan und Probe mitnehmen</h2><ol><li>Speichern Sie den Plan als Textdatei. In Woche 49 können Sie die Datei unter «Unser Projektplan» wieder öffnen.</li><li>Legen Sie die Datei zusammen mit der Aufnahme oder Skizze an einem Ort ab, den beide im Team erreichen.</li><li>Öffnen Sie den Ausschnitt einmal aus diesem Ordner und prüfen Sie, ob er sich zeigen oder abspielen lässt.</li></ol>
+    <div class="wk-actions"><button type="button" class="btn primary" data-export>Projektplan als Textdatei sichern</button><a href="#uebersicht">Unseren ganzen Plan ansehen</a></div>
+    <label class="wk-tick"><input type="checkbox" data-field="secured">Wir finden Plan und Probe wieder und kennen beide unseren nächsten Schritt.</label>
+  </section>
+  <p class="wk-note">In der nächsten Projektlektion erstellen Sie die vollständige Fassung. Das fertige Produkt geben Sie später in der von Herrn Marti bezeichneten Teams-Aufgabe ab.</p>
+</template>
+<template id="page-probe">
+  <header class="wk-heading"><p class="kicker">Zu zweit · 3–5 Minuten</p><h1>Den Dialog mit Stichwörtern sprechen</h1><p>Das Gerät zeigt, wer spricht, und den Anfang der eigenen Zeile. Sprechen Sie erst aus dem Kopf. Decken Sie den Text bei Bedarf auf.</p></header>
+  <div class="wk-panel" id="rehearsal"></div>
+  <div class="wk-actions"><a class="btn primary" href="#dialog">Zurück zu unserem Dialog</a><a href="#produktion">Zur Umsetzung</a></div>
+</template>
+<template id="page-sprachhilfe">
+  <header class="wk-heading"><p class="kicker">Hilfe beim Schreiben und Sprechen</p><h1>Was möchten Sie sagen?</h1><p>Wählen Sie die Stelle, an der Ihr Dialog stockt. Sprechen Sie ein Beispiel als Paar und ändern Sie ein Detail für Ihre eigene Szene.</p></header>
+  <div id="language-groups"></div>
+  <div class="wk-actions"><a class="btn primary" href="#dialog">Im eigenen Dialog weiterschreiben</a><a href="#probe">Unsere Sprechprobe öffnen</a></div>
+</template>
+<template id="page-material">
+  <header class="wk-heading"><p class="kicker">Ça, c’est nous ! · Projekt aus Woche 48</p><h1>Ziele und Material</h1><p>Heute sichern Sie einen Entwurf und einen kurzen erprobten Ausschnitt. Für den späteren fertigen Beitrag gelten die folgenden Kriterien.</p></header>
+  <div class="wk-columns"><section class="wk-panel"><h2>Das fertige Produkt</h2><ul><li>Etwa 10–14 Gesprächsbeiträge, pro Person mindestens vier inhaltlich tragende Sätze. Beide verstehen ihren Text und sprechen mit eigener Stimme.</li><li>Mindestens zwei Fragen mit passenden Antworten und fünf verschiedene bekannte Verben im Présent.</li><li>Zwei Zeitangaben aus verschiedenen Bereichen, etwa ein Wochentag und eine Uhrzeit.</li><li>60–90 Sekunden. Bei Fotostory, Comic und Chatstory sechs Ansichten mit eigenem Dialog, live oder aufgenommen.</li></ul><h3>Wie wird es beurteilt?</h3>
+  <dl class="wk-record"><dt>Einzeln · 12 Punkte</dt><dd>Verständlichkeit 8, Sprachgebrauch 4.</dd><dt>Gemeinsam · 8 Punkte</dt><dd>Inhalt 4, Zusammenarbeit 4.</dd></dl><p>Für die Zusammenarbeit zählen auch gemeinsames Planen, Proben und Überarbeiten. Sprachhilfen und Wörterbuch sind erlaubt. KI können Sie für gezielte Korrekturen Ihrer eigenen Sätze nutzen.</p>
+  <a href="../woche-48/#projekt/kriterien">Ausführliche Beurteilung aus Woche 48</a></section>
+  <aside class="wk-panel"><h2>Für die Arbeit am Platz</h2><p>Ein digitaler Plan pro Team reicht. Bei einem Geräteausfall können Sie dieselben Schritte in Word oder auf Papier bearbeiten.</p>
+  <ul class="wk-downloads"><li><a href="material/Projektplan-W49.docx">Projektplan zum Ausfüllen · Word</a></li><li><a href="material/Projektplan-W49.pdf">Projektplan für den Druck · PDF</a></li><li><a href="material/Projektwerkstatt-W49.pdf">Unterrichtsfolien · PDF</a></li><li><a href="../woche-48/#projekt/beispiele">Die neun Projektbeispiele ansehen</a></li></ul>
+  <a class="btn primary" href="#plan">Digitalen Plan öffnen</a></aside></div>
+</template>
+<template id="page-uebersicht">
+  <header class="wk-heading"><p class="kicker">Unser Arbeitsstand</p><h1>Unser ganzer Projektplan</h1><p>Hier sehen Sie die Einträge Ihres Teams einschliesslich der Gespräche mit Herrn Marti.</p></header>
+  <section class="wk-panel"><div id="full-plan"></div><div class="wk-actions"><button type="button" class="btn primary" data-export>Projektplan als Textdatei sichern</button><a href="#sichern">Zurück zum Abschluss</a></div></section>
+</template>
+</body></html>

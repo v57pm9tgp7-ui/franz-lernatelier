@@ -25,11 +25,44 @@ window.FRANZ_TOPICS = [{"id":"se-presenter-2026","title":"Se présenter","subtit
 
 window.FRANZ_MODULES = [
   {
+    id: 'woche-49-2026', week: 49, schoolYear: '2026/27', topicId: 'calendrier-projet-2026',
+    title: 'Ça, c’est nous !', subtitle: 'Projektwerkstatt · Vom Plan zur ersten Szene',
+    description: 'Planen Sie mit Ihrem Team den Beitrag, sprechen Sie den französischen Dialog und erproben Sie einen ersten Ausschnitt.',
+    homeLead: 'Ihr Team und Ihre Idee stehen. Öffnen Sie Ihren Projektplan und bringen Sie die erste Szene zum Sprechen.',
+    status: 'current', href: 'module/woche-49/', duration: '90 Minuten', missions: 6, ownTraining: true,
+    get storageKey() {
+      const previous = window.FRANZ_MODULES.find(item => item.week === 48);
+      return previous.storageKey.replace('W48_', 'W49_');
+    },
+    facts: ['Ein Plan pro Team', 'Zwei Gespräche mit Herrn Marti', 'Eine erste Szene mit beiden Stimmen'],
+    tags: ['Dialog', 'Medienprojekt', 'Sprechen'],
+    visual: {number: '49', phraseA: 'Tu viens samedi ?', phraseB: 'Oui, à six heures !'},
+    heroLogo: 'module/woche-44/assets/BFF.png',
+    levels: [
+      {id:'support',label:'Mit Satzanfängen',range:'A2',symbol:'+',color:'#15569b',soft:'#eaf2fb',note:'Zu jeder Gesprächsphase finden Sie ein Satzpaar.',supportTitle:'Einen Dialog beginnen',supportText:'Antworten Sie mit einem ganzen Satz und ändern Sie ein Detail.',layers:['Frage','Antwort','Eigene Variante'],placeholder:'Oui, je peux venir …'},
+      {id:'standard',label:'Selbständig',range:'A2',symbol:'●',color:'#153958',soft:'#eaf2fb',note:'Schreiben Sie Ihren eigenen Gesprächsentwurf.',supportTitle:'Aufeinander reagieren',supportText:'Stellen Sie eine Frage und lassen Sie die Antwort die Geschichte verändern.',layers:['Frage','Reaktion','Lösung'],placeholder:'Oui, je viens samedi …'},
+      {id:'challenge',label:'Mit Vertiefung',range:'A2+',symbol:'↗',color:'#a7303b',soft:'#faedef',note:'Ergänzen Sie Gründe und reagieren Sie auf eine unerwartete Antwort.',supportTitle:'Eine Rückfrage stellen',supportText:'Fragen Sie nach einem Grund oder schlagen Sie einen anderen Treffpunkt vor.',layers:['Begründung','Rückfrage','Vorschlag'],placeholder:'Oui, mais à quelle heure ?'}
+    ],
+    missionList: [
+      {id:1,anchor:'plan',title:'Unseren Plan erstellen',description:'Ihre Wahl übernehmen und drei Schritte der Geschichte festhalten.',time:'Min. 5–20',form:'Im Team'},
+      {id:2,anchor:'check-1',title:'Plan mit Herrn Marti besprechen',description:'Zeigen Sie den Ablauf und sprechen Sie je einen Satz.',time:'Fenster 15–35',form:'1 Min. pro Team'},
+      {id:3,anchor:'dialog',title:'Dialog schreiben und proben',description:'Fragen und Antworten verbinden. Beide sprechen ihren Teil.',time:'Min. 20–45',form:'Im Team'},
+      {id:4,anchor:'produktion',title:'Eine erste Szene umsetzen',description:'Erproben Sie einen kurzen Ausschnitt in Ihrem Format.',time:'Min. 45–75',form:'Im Team'},
+      {id:5,anchor:'check-2',title:'Probe mit Herrn Marti besprechen',description:'Beide Stimmen zeigen und eine Verbesserung vereinbaren.',time:'Fenster 60–80',form:'1–2 Min. pro Team'},
+      {id:6,anchor:'sichern',title:'Verbessern und sichern',description:'Feedback anwenden, Entwurf sichern und die nächste Arbeit aufteilen.',time:'Min. 75–90',form:'Im Team'}
+    ],
+    navigation: {training:'#sprachhilfe',more:[['Sprachhilfe','#sprachhilfe'],['Sprechprobe','#probe'],['Ziele und Material','#material']]},
+    training: [
+      {id:'cards',anchor:'sprachhilfe',title:'Sätze für unseren Dialog',subtitle:'Sprachhilfe',description:'Fragen stellen, aufeinander reagieren und eine Lösung finden.',icon:'cards',color:'sky',time:'3 Min.'},
+      {id:'reaction',anchor:'probe',title:'Den eigenen Dialog sprechen',subtitle:'Sprechprobe',description:'Sprechen Sie mit Stichwörtern und decken Sie bei Bedarf Ihre Zeile auf.',icon:'mic',color:'mint',time:'3–5 Min.'}
+    ]
+  },
+  {
     id:'woche-48-2026',week:48,schoolYear:'2026/27',topicId:'calendrier-projet-2026',
     title:'Ça, c’est nous !',subtitle:'Lernkontrolle, Zeitbegriffe und unser eigenes Projekt',
     description:'Zahlen und Uhrzeiten zeigen, bekannte Verben verwandeln, Zeitbegriffe verwenden und zu zweit aus neun Projektformaten wählen.',
     homeLead:'Starten Sie mit zehn Minuten persönlicher Vorbereitung. Nach der Lernkontrolle entdecken Sie Zeitbegriffe und wählen aus zwölf Projektideen.',
-    status:'current',href:'module/woche-48/',duration:'90 Minuten',missions:6,
+    status:'previous',href:'module/woche-48/',duration:'90 Minuten',missions:6,
     get storageKey(){let email='';try{if(localStorage.getItem('franzLernatelierLocalOnly_v1')!=='1'){const a=JSON.parse(localStorage.getItem('franzLernatelierLearner_v1')||'{}');if(!a.localOnly)email=String(a.email||'').trim().toLowerCase();}}catch(_){}return 'franzoesischLernatelierW48_v1:'+(email||'gast');},
     ownTraining:true,
     facts:['10 Min. freie Vorbereitung','30 Min. Lernkontrolle','9 Formate · 12 Themen'],
