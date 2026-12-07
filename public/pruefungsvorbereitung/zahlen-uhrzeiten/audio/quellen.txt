@@ -1,0 +1,16 @@
+Hörstimme im Lernatelier «Zahlen und Uhrzeiten»
+
+Die französischen Übungssätze wurden für dieses Lernatelier geschrieben und mit der synthetischen Stimme fr_FR-siwis-medium (Piper) vertont.
+
+Modell und Modellkarte:
+https://huggingface.co/rhasspy/piper-voices/tree/main/fr/fr_FR/siwis/medium
+
+Sprachdaten für die französische Stimme:
+Junichi Yamagishi, Pierre-Edouard Honnet, Philip Garner und Alexandros Lazaridis (2017), The SIWIS French Speech Synthesis Database, University of Edinburgh.
+https://datashare.ed.ac.uk/handle/10283/2353
+
+Lizenz der Sprachdaten gemäss Modellkarte:
+Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+
+Produktion: neue Sprachsynthese der Übungstexte und Umwandlung in MP3.
