@@ -25,11 +25,40 @@ window.FRANZ_TOPICS = [{"id":"se-presenter-2026","title":"Se présenter","subtit
 
 window.FRANZ_MODULES = [
   {
+    id: 'woche-50-2026', week: 50, schoolYear: '2026/27', topicId: 'calendrier-projet-2026',
+    title: 'Ça, c’est nous !', subtitle: 'Den französischen Beitrag fertigstellen',
+    description: 'Stellen Sie Ihren Beitrag fertig, proben Sie beide Rollen und überarbeiten Sie eine Stelle. Legen Sie die Endfassung im geteilten OneDrive-Ordner ab.',
+    homeLead: 'Heute wird aus Ihrem Entwurf ein ganzer Beitrag. Abgabe ist am Montagabend, 14. Dezember 2026.',
+    status: 'current', href: 'module/woche-50/', duration: '90 Minuten', missions: 7, ownTraining: true,
+    get storageKey() {
+      return window.FRANZ_MODULES.find(item => item.week === 48).storageKey.replace('W48_', 'W50_');
+    },
+    get levels() { return window.FRANZ_MODULES.find(item => item.week === 49).levels; },
+    facts: ['Zwei eigene Stimmen', 'Rückmeldung von Herrn Marti', 'Abgabe in OneDrive'],
+    tags: ['Französisch sprechen', 'Projektarbeit', 'OneDrive'],
+    visual: {number: '50', phraseA: 'On se retrouve où ?', phraseB: 'Devant la gare !'},
+    heroLogo: 'module/woche-44/assets/BFF.png',
+    missionList: [
+      {id:1, anchor:'einstieg', title:'Arbeit zu zweit aufteilen', description:'Öffnen Sie den bisherigen Plan und vereinbaren Sie für beide eine erste Aufgabe.', time:'Min. 0–5', form:'Im Team'},
+      {id:2, anchor:'onedrive', title:'OneDrive-Ordner freigeben', description:'Geben Sie Ihrem Team Bearbeitungsrechte und Herrn Marti Lesezugriff. Prüfen Sie die Freigabe am zweiten Gerät.', time:'Min. 5–12', form:'An zwei Geräten'},
+      {id:3, anchor:'umsetzen', title:'Den ganzen Beitrag umsetzen', description:'Ergänzen Sie die fehlenden Teile. Spielen Sie Herrn Marti einen kurzen Ausschnitt vor.', time:'Min. 12–45', form:'Im Team'},
+      {id:4, anchor:'probe', title:'Beide Rollen laut proben', description:'Sprechen Sie den ganzen Dialog mit Bildern, Ton oder Requisiten durch.', time:'Min. 45–58', form:'Im Team'},
+      {id:5, anchor:'verbessern', title:'Eine Stelle verbessern', description:'Setzen Sie einen Tipp von Herrn Marti um und proben Sie die Stelle im Zusammenhang.', time:'Min. 58–73', form:'Im Team'},
+      {id:6, anchor:'ablage', title:'Endfassung ablegen und prüfen', description:'Öffnen Sie die abgelegte Datei mit dem zweiten Schulkonto. Prüfen Sie Inhalt, Ton und Reihenfolge.', time:'Min. 73–82', form:'An zwei Geräten'},
+      {id:7, anchor:'absprachen', title:'Die Abgabe bis Montag vereinbaren', description:'Halten Sie im Projektplan fest, wer was bis wann erledigt, hochlädt und kontrolliert.', time:'Min. 82–90', form:'Im Team'}
+    ],
+    navigation: {training:'#sprechhilfe', more:[['Sprachhilfe für die Probe','#sprechhilfe']]},
+    training: [
+      {id:'cards', anchor:'sprechhilfe', title:'Verständlich nachfragen', subtitle:'Sprachhilfe', description:'Fragen Sie nach Ort und Zeit und bestätigen Sie, was Sie verstanden haben.', icon:'cards', color:'sky', time:'2 Min.'},
+      {id:'reaction', anchor:'probe', title:'Den ganzen Dialog sprechen', subtitle:'Sprechprobe', description:'Spielen Sie beide Rollen und hören Sie auf Übergänge und Verständlichkeit.', icon:'mic', color:'mint', time:'Im Team'}
+    ]
+  },
+  {
     id: 'woche-49-2026', week: 49, schoolYear: '2026/27', topicId: 'calendrier-projet-2026',
     title: 'Ça, c’est nous !', subtitle: 'Projektwerkstatt · Vom Plan zur ersten Szene',
     description: 'Planen Sie mit Ihrem Team den Beitrag, sprechen Sie den französischen Dialog und erproben Sie einen ersten Ausschnitt.',
     homeLead: 'Ihr Team und Ihre Idee stehen. Öffnen Sie Ihren Projektplan und bringen Sie die erste Szene zum Sprechen.',
-    status: 'current', href: 'module/woche-49/', duration: '90 Minuten', missions: 6, ownTraining: true,
+    status: 'previous', href: 'module/woche-49/', duration: '90 Minuten', missions: 6, ownTraining: true,
     get storageKey() {
       const previous = window.FRANZ_MODULES.find(item => item.week === 48);
       return previous.storageKey.replace('W48_', 'W49_');

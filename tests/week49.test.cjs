@@ -32,19 +32,19 @@ async function open(file='module/woche-49/index.html',hash='',seed={}) {
     click(s){get(s).click();},plan(){return JSON.parse(w.localStorage.getItem(w49+':teamplan')||'{}');}
   };
 }
-test('The public catalogue opens week 49 with six working steps; previous weeks and paper resources remain accessible',async()=>{
+test('The public catalogue opens week 50; week 49 keeps its six steps and paper resources',async()=>{
   const home=await open('index.html');
   try {
-    assert.equal(home.get('#currentWeekNumber').textContent,'49');
-    assert.equal(new URL(home.get('[data-open-current]').href).pathname,'/module/woche-49/');
-    assert.equal(home.d.querySelectorAll('#heroRouteStations button').length,6);
-    assert.match(home.get('#weeksList').textContent,/48/);
+    assert.equal(home.get('#currentWeekNumber').textContent,'50');
+    assert.equal(new URL(home.get('[data-open-current]').href).pathname,'/module/woche-50/');
+    assert.equal(home.d.querySelectorAll('#heroRouteStations button').length,7);
+    assert.ok(home.get('[data-open-module="woche-49-2026"]').href.includes('woche-49'));
   } finally {home.close();}
   const p=await open();try{
     const catalog=p.w.FRANZ_MODULES;
-    assert.deepEqual(Array.from(catalog.filter(w=>w.status==='current'),w=>w.week),[49]);
+    assert.deepEqual(Array.from(catalog.filter(w=>w.status==='current'),w=>w.week),[50]);
     assert.equal(p.d.querySelectorAll('atelier-lernweg a').length,6);
-    for(const step of catalog[0].missionList){await p.go(step.anchor);assert.match(p.get('[data-af-place]').textContent,new RegExp('Schritt '+step.id));}
+    for(const step of catalog.find(item=>item.week===49).missionList){await p.go(step.anchor);assert.match(p.get('[data-af-place]').textContent,new RegExp('Schritt '+step.id));}
     await p.go('material');
     for(const link of p.d.querySelectorAll('main a[href^="material/"]')){
       assert.ok(fs.statSync(path.join(root,new URL(link.href).pathname)).size>5000);
@@ -94,4 +94,39 @@ test('W48 text imports and portable W49 exports preserve multiline dialogue, cho
     assert.ok(!p.plan().team);p.click('[data-action="merge-file"]');assert.equal(p.plan().team,'Team bleu');
     assert.equal(p.plan().check1Done,true);await p.go('uebersicht');assert.equal(p.get('#full-plan').querySelector('b'),null);
   }finally{p.close();}
+});
+
+test('Week 50 opens every lesson step, restores progress, and links to the shared project plan', async()=>{
+  const week50 = 'module/woche-50/index.html';
+  const key = 'franzoesischLernatelierW50_v1:gast';
+  const saved = {[key]:{globalLevel:'support', missionDone:{1:true}}, [w49+':teamplan']:{next:'Die Schlussfrage einsprechen.'}};
+  const p = await open(week50, '#onedrive', saved);
+  try {
+    const week = p.w.FRANZ_MODULES.find(item => item.week === 50);
+    assert.equal(week.storageKey, key);
+    assert.match(p.get('#onedrive').textContent, /Kann bearbeiten/);
+    assert.match(p.get('#onedrive').textContent, /Kann anzeigen/);
+    assert.equal(p.get('#continue').hash, '#onedrive');
+    for (const step of week.missionList) {
+      await p.go(step.anchor);
+      assert.equal(p.d.querySelectorAll('[data-page]:not([hidden])').length, 1);
+      assert.equal(p.get('[data-page]:not([hidden])').id, step.anchor);
+      assert.equal(p.get('[data-af-place]').textContent, 'Schritt '+step.id+' von 7');
+      const check = p.get('[data-complete="'+step.id+'"]');
+      if (!check.checked) check.click();
+    }
+    assert.match(p.get('#previous-task').textContent, /Schlussfrage/);
+    assert.match(p.get('#plan-pattern').textContent, /Datum, Uhrzeit/);
+    assert.match(p.get('#absprachen').textContent, /Montagabend, 14\. Dezember/);
+    assert.equal(p.get('#continue').hash, '#ablage');
+    assert.equal(JSON.parse(p.w.localStorage.getItem(key)).globalLevel, 'support');
+    assert.deepEqual(JSON.parse(p.w.localStorage.getItem(w49+':teamplan')), saved[w49+':teamplan']);
+    assert.equal(p.get('atelier-lernweg .af-roadmap-head span').textContent, '7 von 7 Schritten abgeschlossen');
+    p.click('#copy-plan');
+    await new Promise(resolve => setTimeout(resolve, 0));
+    assert.match(p.get('#copy-status').textContent, /markiert|kopiert/);
+    await p.go('start');
+    p.get('[data-complete="7"]').click();
+    assert.equal(p.get('#continue').hash, '#absprachen');
+  } finally { p.close(); }
 });
