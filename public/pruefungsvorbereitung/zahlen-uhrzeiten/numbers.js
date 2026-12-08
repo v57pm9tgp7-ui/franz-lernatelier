@@ -39,7 +39,7 @@
     return twoDigits(tail, beforeMille).map(words => prefix + ' ' + words);
   }
 
-  function numberWords(n) {
+  function allNumberWords(n) {
     if (!Number.isSafeInteger(n) || n < 0 || n > 1000000) return [];
     if (n === 1000000) return ['un million'];
     if (n < 1000) return threeDigits(n, false);
@@ -51,7 +51,13 @@
     return unique(heads.flatMap(head => tails.map(tail => head + ' ' + tail)));
   }
 
+  // The exam uses French as spoken in France. Other forms are kept for feedback only.
+  function numberWords(n) {
+    return allNumberWords(n).slice(0, 1);
+  }
+
   trainer.numberWords = numberWords;
+  trainer.regionalNumberWords = n => allNumberWords(n).slice(1);
 
   const words = n => numberWords(n)[0];
   function context(id, prompt, answer, why, extra = {}) {
@@ -61,9 +67,8 @@
     return context(id, 'Schreiben Sie als Ziffern: «' + words(n) + '».', n, why, extra);
   }
   function write(id, n, why, extra = {}) {
-    const allowed = numberWords(n);
-    return context(id, 'Schreiben Sie ' + fmt(n) + ' vollständig auf Französisch.', allowed[0], why,
-      { accept: allowed.slice(1), ...extra });
+    return context(id, 'Schreiben Sie ' + fmt(n) + ' vollständig aus. Verwenden Sie die Form aus Frankreich.', words(n), why,
+      { value: n, ...extra });
   }
   function table(caption, headers, rows) {
     return '<table><caption>' + caption + '</caption><thead><tr>' + headers.map(h => '<th scope="col">' + h + '</th>').join('') +
@@ -120,9 +125,9 @@
 
   const gross = {
     id: 'gross', title: 'Die Zahlen von 70 bis 100', short: '70 bis 100',
-    goal: 'Sie zerlegen die Zahlen 70 bis 99 in hörbare Teile und erkennen auch die gebräuchlichen Schweizer Zahlwörter.',
+    goal: 'Sie lesen und schreiben die Zahlen 70 bis 100 mit den Zahlwörtern aus Frankreich, wie sie in dieser Lernkontrolle verlangt werden.',
     lesson: [
-      '<h3>Ab 70 hilft eine kleine Rechnung</h3><p>In der bisherigen Lernkontrolle begegnen Ihnen Formen wie <span lang="fr">soixante-douze</span> und <span lang="fr">quatre-vingt-dix</span>. Hören oder lesen Sie das <strong>ganze</strong> Zahlwort, bevor Sie die Ziffern eintragen.</p>',
+      '<h3>Ab 70 hilft eine kleine Rechnung</h3><p>In den Übungen, den Probetests und der Lernkontrolle arbeiten Sie mit den Zahlwörtern aus Frankreich. Beispiele sind <span lang="fr">soixante-douze</span> und <span lang="fr">quatre-vingt-dix</span>. Hören oder lesen Sie das <strong>ganze</strong> Zahlwort, bevor Sie die Ziffern eintragen.</p>',
       table('So bilden Sie die drei Zahlenfamilien', ['Zahlen', 'Bausteine', 'Beispiele'], [
         ['70–79', '60 + 10 bis 19', '70 = soixante-dix · 71 = soixante et onze · 78 = soixante-dix-huit'],
         ['80–89', '4 × 20, danach 1 bis 9', '80 = quatre-vingts · 81 = quatre-vingt-un · 85 = quatre-vingt-cinq'],
@@ -131,28 +136,34 @@
       ]),
       '<h3>Hören Sie auf das Ende</h3><p><span lang="fr">Soixante-six</span> endet auf <em>six</em> (6): 60 + 6 = <strong>66</strong>. <span lang="fr">Soixante-seize</span> endet auf <em>seize</em> (16): 60 + 16 = <strong>76</strong>. Genauso unterscheiden Sie <span lang="fr">quatre-vingt-six</span> (86) von <span lang="fr">quatre-vingt-seize</span> (96).</p>',
       '<h3>Schreiben Sie das s und das et an der richtigen Stelle</h3><p>Die glatte 80 endet auf <strong>s</strong>: <span lang="fr">quatre-vingts</span>. Sobald eine weitere Zahl folgt, fällt dieses s weg: <span lang="fr">quatre-vingt-deux</span>. 71 hat ein <strong>et</strong> (<span lang="fr">soixante et onze</span>). In <span lang="fr">quatre-vingt-un</span> (81) und <span lang="fr">quatre-vingt-onze</span> (91) folgt das letzte Wort direkt.</p>',
-      '<h3>Wörter aus der Romandie</h3><p>Vielleicht kennen Sie <span lang="fr">septante</span> (70), <span lang="fr">huitante</span> (80) oder <span lang="fr">nonante</span> (90). Mit diesen Zehnern zählen Sie wie bei <span lang="fr">trente</span>: 71 = <span lang="fr">septante et un</span>, 84 = <span lang="fr">huitante-quatre</span>, 92 = <span lang="fr">nonante-deux</span>. Der Trainer akzeptiert diese Formen beim Schreiben. Trainieren Sie beim Lesen und Hören beide Systeme.</p>',
-      selfCheck('Selbstcheck: Wie viel ist «quatre-vingt-treize»?', 'Quatre-vingt steht für 80. Treize bedeutet 13. Zusammen sind das 93. In der Romandie hören Sie auch nonante-trois.')
+      '<h3>Wenn Sie Zahlwörter aus der Romandie kennen</h3><p>In der Westschweiz hören Sie auch andere Zahlwörter. Sie bezeichnen denselben Wert. <strong>Schreiben Sie im Test die Form aus der mittleren Spalte.</strong></p>',
+      table('Frankreich und Romandie im Vergleich', ['Zahl', 'Im Test: Frankreich', 'In der Romandie gebräuchlich'], [
+        ['70', 'soixante-dix', 'septante'],
+        ['80', 'quatre-vingts', 'je nach Region: huitante oder quatre-vingts'],
+        ['90', 'quatre-vingt-dix', 'nonante']
+      ]),
+      '<p>Beim Schreiben gelten die traditionelle und die reformierte Bindestrichschreibung: <span lang="fr">soixante et onze</span> und <span lang="fr">soixante-et-onze</span> bezeichnen beide 71.</p>',
+      selfCheck('Selbstcheck: Wie viel ist «quatre-vingt-treize»?', 'Quatre-vingt steht für 80. Treize bedeutet 13. Zusammen sind das 93.')
     ].join(''),
     items: [
       read('g01', 73, 'Soixante (60) + treize (13) = 73. Trois allein wäre 3.'),
-      write('g02', 80, 'Vier Zwanziger ergeben 80. Bei der glatten 80 steht ein s an quatre-vingts. Auch huitante ist möglich.'),
+      write('g02', 80, 'Vier Zwanziger ergeben 80. An die glatte 80 kommt ein s: quatre-vingts.'),
       context('g03', 'Welche Rechnung passt zu «quatre-vingt-seize»?', '80 + 16', 'Quatre-vingt ergibt 80, seize bedeutet 16. Zusammen ergibt das 96.', {choices:['80 + 6','60 + 16','80 + 16']}),
-      write('g04', 71, '60 + 11 = 71. Diese Form enthält et: soixante et onze. Auch septante et un passt.'),
+      write('g04', 71, '60 + 11 = 71. Vor onze steht bei dieser Zahl et: soixante et onze.'),
       read('g05', 89, 'Quatre-vingt = 80 und neuf = 9. Sie erhalten 89.'),
       write('g06', 94, '80 + 14 = 94. Das Wort nach quatre-vingt ist quatorze.'),
-      context('g07', 'An der Kasse hören Sie «septante-huit francs». Wie viel kostet es? Geben Sie den Betrag in Ziffern ein.', '78', 'Septante = 70. Huit ergänzt 8. In Frankreich hören Sie für denselben Betrag soixante-dix-huit.'),
-      write('g08', 81, 'Quatre-vingt-un hat weder s noch et. Beim Schweizer Zehner huitante folgt et un.'),
+      context('g07', 'An der Kasse hören Sie «soixante-dix-huit francs». Wie viel kostet es? Geben Sie den Betrag in Ziffern ein.', '78', 'Soixante = 60. Dix-huit ergänzt 18. Das macht 78 Franken.'),
+      write('g08', 81, 'Nach quatre-vingt folgt unmittelbar un. Deshalb bleibt vingt ohne s.'),
       context('g09', 'Welche Zahl hören Sie am Ende von «soixante-dix-neuf» zusätzlich zu 60?', '19', 'Dix-neuf ist 19. 60 + 19 ergibt die ganze Zahl 79.', {choices:['9','19','90']}),
       read('g10', 92, 'Quatre-vingt ist 80. Douze ist 12. Die Summe ergibt 92.'),
       write('g11', 100, 'Einen Hunderter schreiben Sie als cent.'),
-      context('g12', '«Nonante et un» und «quatre-vingt-onze» bezeichnen dieselbe Zahl. Welche? Schreiben Sie Ziffern.', '91', 'Nonante et un = 90 + 1. Quatre-vingt-onze = 80 + 11. Beides ergibt 91.'),
-      write('g13', 77, '60 + 17 ergibt 77: soixante-dix-sept. Der Schweizer Zehner ergibt septante-sept.'),
+      context('g12', 'Auf Ihrem Ticket steht «place quatre-vingt-onze». Welche Platznummer ist das? Schreiben Sie Ziffern.', '91', 'Quatre-vingt ist 80. Mit onze kommen elf dazu. Ihr Platz hat die Nummer 91.'),
+      write('g13', 77, '60 + 17 ergibt 77: soixante-dix-sept.'),
       read('g14', 95, 'Quatre-vingt = 80 und quinze = 15. Zusammen sind das 95.'),
       context('g15', 'Welche Form für 83 ist richtig geschrieben?', 'quatre-vingt-trois', 'Wenn nach vingt ein weiterer Zahlenteil folgt, entfällt das s.', {choices:['quatre-vingts-trois','quatre-vingt et trois','quatre-vingt-trois']}),
-      write('g16', 90, 'Vier Zwanziger plus zehn ergeben 90: quatre-vingt-dix. In der Romandie ist nonante gebräuchlich.'),
+      write('g16', 90, 'Vier Zwanziger plus zehn ergeben 90: quatre-vingt-dix.'),
       read('g17', 76, 'Seize ist 16. Addieren Sie 60 + 16 = 76.'),
-      context('g18', '«Huitante-deux personnes» stehen auf der Liste. Wie viele Personen sind das? Schreiben Sie Ziffern.', '82', 'Huitante-deux und quatre-vingt-deux bezeichnen beide 82.'),
+      context('g18', '«Quatre-vingt-deux personnes» stehen auf der Liste. Wie viele Personen sind das? Schreiben Sie Ziffern.', '82', 'Quatre-vingt ergibt 80. Deux ergänzt zwei Personen, also sind es insgesamt 82.'),
       write('g19', 99, '80 + 19 = 99. Dix-neuf ist der letzte Teil von quatre-vingt-dix-neuf.'),
       read('g20', 84, 'Quatre-vingt bezeichnet 80. Das letzte quatre fügt 4 hinzu.')
     ]
@@ -201,7 +212,7 @@
       read('m07', 310070, explainBlocks(310070)),
       write('m08', 20400, '20 | 400: vingt mille + quatre cents. Die vier Hunderter schliessen die Zahl ab.'),
       read('m09', 18000, explainBlocks(18000)),
-      context('m10', 'Welche Zahl steht im rechten Dreierblock von «nonante mille six»? Geben Sie genau drei Ziffern ein.', '006', 'Die sechs Einer kommen an die letzte Stelle: 90 | 006.', {choices:['600','060','006']}),
+      context('m10', 'Welche Zahl steht im rechten Dreierblock von «quatre-vingt-dix mille six»? Geben Sie genau drei Ziffern ein.', '006', 'Die sechs Einer kommen an die letzte Stelle: 90 | 006.', {choices:['600','060','006']}),
       write('m11', 1000, '1’000 heisst einfach mille. Für den linken Einer schreiben Sie kein eigenes Wort.'),
       read('m12', 80080, 'Vor mille steht quatre-vingt, also 80. Danach steht nochmals 80. Der rechte Block ist 080.'),
       write('m13', 70214, '70 | 214: soixante-dix mille + deux cent quatorze. Vor quatorze steht cent ohne s.'),
@@ -209,7 +220,7 @@
       read('m15', 903006, explainBlocks(903006)),
       write('m16', 509031, '509 | 031: cinq cent neuf mille + trente et un.'),
       read('m17', 120304, explainBlocks(120304)),
-      write('m18', 1080, 'Mille für 1’000, quatre-vingts für die glatte 80 am Schluss. Auch mille huitante passt.'),
+      write('m18', 1080, 'Mille für 1’000, quatre-vingts für die glatte 80 am Schluss. Das s steht am Ende von vingt.'),
       read('m19', 407090, explainBlocks(407090)),
       write('m20', 156202, '156 | 202: cent cinquante-six mille + deux cent deux.'),
       context('m21', 'Welche Zahl lesen Sie hier? «trois mille huit cents».', '3800', '3 | 800 ergibt 3’800. Der rechte Block enthält acht Hunderter.', {choices:['3080','3008','3800']}),
@@ -222,8 +233,8 @@
     ]
   };
 
-  function dictate(id, n, why, variant) {
-    return context(id, 'Hören Sie die Zahl und schreiben Sie sie in Ziffern.', n, why, {audio: variant || words(n)});
+  function dictate(id, n, why) {
+    return context(id, 'Hören Sie die Zahl und schreiben Sie sie in Ziffern.', n, why, {audio: words(n)});
   }
   const hoeren = {
     id: 'hoeren', title: 'Zahlendiktat nach Gehör', short: 'Zahlen hören',
@@ -247,7 +258,7 @@
       dictate('h04', 77, 'Nach soixante (60) hören Sie dix-sept (17). Die Summe ist 77.'),
       dictate('h05', 86, 'Quatre-vingt ergibt 80, six ergänzt 6.'),
       dictate('h06', 96, 'Am Ende hören Sie seize, also 16. 80 + 16 ergibt 96.'),
-      dictate('h07', 91, 'Nonante = 90, et un = plus eins.', 'nonante et un'),
+      dictate('h07', 91, 'Sie hören quatre-vingt und anschliessend onze. 80 + 11 ergibt 91.'),
       dictate('h08', 218, 'Deux cent = 200, dix-huit = 18. Das ergibt 218.'),
       dictate('h09', 708, 'Sept cent sind 700. Huit fügt 8 hinzu. Für die Zehner bleibt 0.'),
       dictate('h10', 1540, 'Nach mille hören Sie cinq cent quarante, also 540. Die Blöcke sind 1 | 540.'),
@@ -257,11 +268,11 @@
       dictate('h14', 55090, explainBlocks(55090)),
       dictate('h15', 114005, explainBlocks(114005)),
       dictate('h16', 321070, explainBlocks(321070)),
-      dictate('h17', 78, 'Septante = 70, huit = 8. Zusammen ergibt das 78.', 'septante-huit'),
+      dictate('h17', 78, 'Nach soixante hören Sie dix-huit. Die Zahl setzt sich aus 60 und 18 zusammen.'),
       dictate('h18', 840, 'Huit cent = 800, quarante = 40. Die Zahl hat null Einer.'),
       dictate('h19', 18096, explainBlocks(18096)),
       dictate('h20', 700001, explainBlocks(700001)),
-      dictate('h21', 85, 'Huitante = 80, cinq = 5.', 'huitante-cinq'),
+      dictate('h21', 85, 'Quatre-vingt ist 80. Das letzte Wort ist cinq. 80 + 5 ergibt 85.'),
       dictate('h22', 902004, explainBlocks(902004))
     ]
   };
@@ -294,18 +305,18 @@
     g04: 'Beginnen Sie bei 60 und bestimmen Sie, wie viel bis 71 fehlt. Achten Sie auf das Verbindungswort.',
     g05: 'Lesen Sie quatre-vingt als einen Block. Neuf steht für die zusätzlichen Einer.',
     g06: 'Bestimmen Sie den Abstand zwischen 80 und 94. Das französische Wort für diesen Abstand folgt auf quatre-vingt.',
-    g07: 'Septante ist ein Schweizer Zehnerwort. Überlegen Sie, welche Anzahl Zehner in seinem Wortanfang steckt.',
+    g07: 'Halten Sie nach soixante kurz an. Lesen Sie dix-huit als eine Zahl und zählen Sie diese dazu.',
     g08: 'Setzen Sie den Einer an den Ausdruck für 80. Bei der Form mit quatre-vingt ändern sich die Endung und die Verbindung.',
     g09: 'Decken Sie soixante ab. Lesen Sie den gesamten Rest als zusammengehöriges Zahlwort.',
     g10: 'Berechnen Sie zuerst viermal zwanzig. Zählen Sie dann den Wert von douze hinzu.',
     g11: 'Die Zahl beginnt eine neue Stellenwertgruppe. Überlegen Sie, welches französische Wort einen einzelnen vollen Hunderter bezeichnet.',
-    g12: 'Überprüfen Sie mit beiden Wegen: beim Schweizer Zehner eine Einheit hinzufügen oder von vier Zwanzigern ausgehen.',
+    g12: 'Rechnen Sie zuerst viermal zwanzig. Welche Zahl kommt mit onze hinzu?',
     g13: 'Zählen Sie von 60 bis 77. Sprechen Sie den Abstand als französisches Zahlwort.',
     g14: 'Das letzte Wort beginnt mit quin-. Vergleichen Sie es mit cinq und achten Sie auf die Endung.',
     g15: 'Prüfen Sie die Stelle unmittelbar vor trois: Steht vingt hier am Schluss einer ganzen Zahl?',
     g16: 'Sie können von vier Zwanzigern aus zählen. Welche Zahl müssen Sie für 90 noch anhängen?',
     g17: 'Achten Sie auf den Unterschied zwischen six und seize. Erst dann zählen Sie zum Zehner hinzu.',
-    g18: 'Huitante ist ein Zehnerwort der Romandie. Ordnen Sie zuerst den Zehner zu und hängen Sie dann den Einer an.',
+    g18: 'Lesen Sie quatre-vingt zusammen. Welcher Einer folgt als letztes Wort?',
     g19: 'Berechnen Sie den Abstand zu 80. Achten Sie darauf, alle Teile dieses Abstands auszuschreiben.',
     g20: 'Das erste quatre gehört zu vingt. Erst das zweite quatre nennt den zusätzlichen Einer.',
 
@@ -343,7 +354,7 @@
     h04: 'Warten Sie auf das Ende. Prüfen Sie, ob zum ersten Zehner mehr als zehn hinzukommen.',
     h05: 'Fassen Sie die ersten beiden Wortteile zu einem Zehner zusammen. Achten Sie auf den letzten Laut.',
     h06: 'Hören Sie nochmals nur auf den Schluss: Lautet das letzte Zahlwort six oder seize?',
-    h07: 'Sie hören eine Form aus der Romandie. Bestimmen Sie den Zehner und achten Sie darauf, was auf et folgt.',
+    h07: 'Hören Sie auf das Ende. Un und onze ergeben nach quatre-vingt zwei verschiedene Zahlen.',
     h08: 'Notieren Sie die Anzahl Hunderter. Füllen Sie die zwei letzten Stellen mit dem Zahlwort nach cent.',
     h09: 'Zeichnen Sie Felder für Hunderter, Zehner und Einer. Welche Stelle wird beim Sprechen übersprungen?',
     h10: 'Achten Sie darauf, ob mille gleich am Anfang kommt. Danach brauchen Sie noch genau einen Dreierblock.',
@@ -353,11 +364,11 @@
     h14: 'Hören Sie die Tausender zuerst. In den rechten Block kommt ein Zehner, den Sie mit drei Ziffern darstellen.',
     h15: 'Die Gruppe vor mille enthält bereits einen Hunderter. Beginnen Sie den zweiten Dreierblock erst nach mille.',
     h16: 'Notieren Sie in zwei Durchgängen erst alles vor mille, dann alles danach. Füllen Sie den rechten Block auf drei Stellen auf.',
-    h17: 'Achten Sie auf den Schweizer Zehner am Anfang. Der letzte Laut gehört zum Einer.',
+    h17: 'Hören Sie nach soixante weiter. Folgt nur huit oder hören Sie vor huit noch dix?',
     h18: 'Nach cent hören Sie ein Zehnerwort. Prüfen Sie am Ende, ob auch ein Einer genannt wurde.',
     h19: 'Nach mille hören Sie eine Form mit quatre-vingt. Hören Sie bis zum letzten Wort, bevor Sie den Zehner eintragen.',
     h20: 'Lassen Sie zwischen den grossen Tausendern und dem letzten Einer Platz für die ungesprochenen Nullen.',
-    h21: 'Ordnen Sie zuerst das Schweizer Zehnerwort zu. Notieren Sie den Einer aus dem letzten Wort.',
+    h21: 'Hören Sie nach quatre-vingt bis zum Ende. Fünf und fünfzehn klingen auf Französisch unterschiedlich.',
     h22: 'Zeichnen Sie zwei Dreiergruppen. Ordnen Sie jedes Wort der passenden Stelle vor oder nach mille zu.'
   };
   for (const module of [basis, gross, milliers, hoeren]) {

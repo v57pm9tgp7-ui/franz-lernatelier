@@ -34,7 +34,7 @@
     if (hundreds) pieces.push(String(hundreds));
     if (remainder || value === 0) pieces.push(String(remainder));
     if (pieces.length > 1) return "Lesen Sie die Gruppen getrennt. " + pieces.join(" + ") + " ergibt " + groupNumber(value) + ".";
-    if (value >= 90 && value < 100) return "Quatre-vingt steht für 80. Hinzu kommen " + (value - 80) + ". Im Schweizer Französisch beginnt diese Zahl mit nonante.";
+    if (value >= 90 && value < 100) return "Quatre-vingt steht für 80. Hinzu kommen " + (value - 80) + ".";
     if (value >= 80 && value < 90) return "Quatre-vingts steht für vier Zwanziger, also 80. Sobald noch eine Einheit folgt, fällt das s von vingt weg.";
     if (value >= 70 && value < 80) return "Von soixante (60) aus zählen Sie mit zehn bis neunzehn weiter. " + value + " entspricht 60 + " + (value - 60) + ".";
     if (value >= 1000) return "Mille trennt die Tausendergruppe vom Rest und bleibt immer gleich geschrieben.";
@@ -70,9 +70,10 @@
     return hints.length ? hints.join(" ") : numberReason(value);
   }
 
-  function writeNumber(value, spellingPoints = false, reason) {
-    const forms = z.numberWords(value);
-    const item = {skill:level(value), value, prompt:"Schreiben Sie " + groupNumber(value) + " auf Französisch aus.",
+  function writeNumber(version, value, spellingPoints = false, reason) {
+    const france = z.numberWords(value)[0];
+    const forms = version === 1 ? unique([france, ...z.regionalNumberWords(value)]) : [france];
+    const item = {skill:level(value), value, prompt:"Schreiben Sie " + groupNumber(value) + (version === 1 ? " auf Französisch aus." : " in Worten. Verwenden Sie die Zahlformen aus Frankreich."),
       answer:forms[0], accept:forms.slice(1), why:reason || spellingReason(value)};
     if (spellingPoints) Object.assign(item, {kind:"numberWrite", points:2});
     return item;
@@ -112,21 +113,34 @@
       why:"Übernehmen Sie die Stunden aus dem Fahrplan. Auf «" + z.time24(h,0)[0] + "» folgen die Minuten. " + (m < 10 ? "Die Null vor der Minutenzahl sprechen Sie hier nicht mit." : "Die Minuten werden als Zahlwort gelesen.")};
   }
 
-  function writeTalk(h,m,parts = false) {
-    const expressions = {15:"et quart", 30:"et demie", 45:"moins le quart"};
-    const forms = frenchAnswers(z.timeTalk(h,m));
-    const expr = expressions[m];
-    const reasoning = m === 45
-      ? "Für «Viertel vor» nennen Sie zuerst die nächste Stunde und ergänzen moins le quart."
-      : m === 30 ? "Die volle Stunde bleibt stehen. Nach heure oder heures heisst die halbe Stunde et demie."
-        : "Die volle Stunde bleibt stehen. Für die Viertelstunde danach ergänzen Sie et quart.";
+  function writeTalk(version, h, m, parts = false) {
+    const context = h < 5 ? "nuit" : h < 12 ? "matin" : h < 18 ? "apres-midi" : "soir";
+    const periodPhrase = {nuit:"la nuit", matin:"du matin", "apres-midi":"de l’après-midi", soir:"du soir"}[context];
+    const variants = version === 1
+      ? z.timeTalk(h,m).filter(form => !form.endsWith(" la nuit"))
+      : z.timeTalk(h,m,context);
+    const forms = frenchAnswers(variants);
+    const reasoning = {
+      0:"Sagen Sie die Stunde auf der Zwölfstundenuhr und fügen Sie gleich den Tagesteil an. Bei einer vollen Stunde brauchen Sie keinen Minutenausdruck.",
+      15:"Bleiben Sie bei der angezeigten Stunde. Eine Viertelstunde danach heisst et quart.",
+      30:"Bleiben Sie bei der angezeigten Stunde. Nach heure oder heures heisst die halbe Stunde et demie.",
+      45:"Für «Viertel vor» nennen Sie die nächste Stunde und ziehen mit moins le quart eine Viertelstunde ab."
+    }[m];
+    const instruction = version === 1 ? "Schreiben Sie die Gesprächszeit mit Viertel- oder Halbstundenausdruck und passender Tageszeit auf Französisch."
+      : "Geben Sie die Gesprächszeit auf Französisch an. " + (m ? "Verwenden Sie den passenden Viertel- oder Halbstundenausdruck. " : "") +
+        "Ergänzen Sie ausdrücklich den französischen Ausdruck für «" + dayPart(h) + "».";
+    const answer = version === 1 ? forms[0] : "Il est " + forms[0] + ".";
     const item = {skill:"conversation", h, m,
-      prompt:digital(h,m) + " (" + dayPart(h) + "). Schreiben Sie die Gesprächszeit mit Viertel- oder Halbstundenausdruck und passender Tageszeit auf Französisch.",
-      answer:forms[0], accept:forms.slice(1), why:reasoning + " Zur Tageszeit passt " + (h < 12 ? "du matin." : h < 18 ? "de l’après-midi." : "du soir.")};
-    if (!expr) throw new Error("Gesprächszeit braucht 15, 30 oder 45 Minuten.");
+      prompt:digital(h,m) + " (" + dayPart(h) + "). " + instruction,
+      answer, accept:forms.filter(text => text !== answer),
+      why:reasoning + " Für «" + dayPart(h) + "» verwenden Sie hier «" + periodPhrase + "»."};
+    if (version !== 1) item.periodContext = context;
     if (parts) Object.assign(item,{kind:"talkParts",points:2});
     return item;
   }
+
+  // Only new tasks get a new local-storage key when a position changes content.
+  const revised = item => ({...item, idRevision:2});
 
   function exactWord(h) {
     const expected = h === 0 ? "minuit" : "midi";
@@ -167,53 +181,60 @@
 
   function section(title,brief,items) { return {title,brief,items}; }
 
-  function practiceTest(form) {
+  function practiceTest(form, version) {
     const mix = form.mix;
+    const clockHours = {"probe-a":1, "probe-b":3, "probe-c":4};
+    const transferTime = version === 1 ? writeTalk(version,...mix[1]) : revised(writeTalk(version,clockHours[form.id],0));
+    const conversations = form.talk.map(([h,m], i) => version === 2 && form.id === "probe-c" && i === 2
+      ? revised(writeTalk(version,2,45,true)) : writeTalk(version,h,m,true));
     return {id:form.id,title:form.title,desc:"30 Minuten Richtzeit · 8 Aufgaben · 40 Punkte",
       sections:[
         section("1 · Zahlen hören","Hören Sie jede Zahl höchstens zweimal. Schreiben Sie sie in Ziffern.",form.hear.map((n,i) => hearNumber(n,i+1))),
         section("2 · Uhrzeiten hören","Hören Sie jede Zeit höchstens zweimal. Geben Sie Stunden und Minuten digital an.",form.listening.map((args,i) => hearTime(...args,i+1))),
         section("3 · Zahlwörter lesen","Lesen Sie jedes französische Zahlwort und geben Sie seinen Wert in Ziffern an.",form.read.map(n => readNumber(n))),
-        section("4 · Zahlen schreiben","Pro Zahl gibt es einen Punkt für den Aufbau und einen für die Schreibweise.",form.write.map(n => writeNumber(n,true))),
+        section("4 · Zahlen schreiben","Pro Zahl gibt es einen Punkt für den Aufbau und einen für die Schreibweise.",form.write.map(n => writeNumber(version,n,true))),
         section("5 · Analoge Uhren lesen","Achten Sie auf beide Zeiger und die Tageszeit. Geben Sie die Uhrzeit im 24-Stunden-Format an.",form.clocks.map(args => readClock(...args))),
         section("6 · Fahrplanzeiten schreiben","Schreiben Sie Stunden und Minuten mit französischen Zahlwörtern wie bei einer Fahrplandurchsage.",form.schedule.map(args => writeSchedule(...args))),
-        section("7 · Gesprächszeiten schreiben","Pro Uhrzeit gibt es 1 Punkt für die Zeit, einen halben für den Ausdruck und einen halben für die Tageszeit.",form.talk.map(([h,m]) => writeTalk(h,m,true))),
+        section("7 · Gesprächszeiten schreiben","Nennen Sie die Uhrzeit im Gespräch. Für die Stunde und den Minutenwert gibt es einen Punkt, für den Viertel- oder Halbstundenausdruck einen halben. Einen weiteren halben Punkt gibt es für den ausdrücklich verlangten Tagesteil.",conversations),
         section("8 · Zahlen und Zeiten gemischt","Lesen Sie bei jeder Vorgabe, welche französische Form gefragt ist. Jede Antwort zählt einen Punkt.",
-          [writeNumber(mix[0]),writeTalk(...mix[1]),writeNumber(mix[2]),writeTalk(...mix[3]),
-            writeNumber(mix[4]),writeSchedule(...mix[5]),writeNumber(mix[6]),exactWord(mix[7])])
+          [writeNumber(version,mix[0]),transferTime,writeNumber(version,mix[2]),writeTalk(version,...mix[3]),
+            writeNumber(version,mix[4]),writeSchedule(...mix[5]),writeNumber(version,mix[6]),exactWord(mix[7])])
       ]};
   }
 
-  function diagnosis() {
+  function diagnosis(version) {
     return {id:"diagnose",title:"Diagnosetest",desc:"18 kurze Aufgaben · etwa 12–15 Minuten · persönlicher Übungsplan",
       sections:[
         section("Zahlen bis 69","Prüfen Sie, wie sicher Sie kleine Zahlen wiedererkennen und schreiben.",[
           readNumber(16,"seize","Seize ist die eigenständige Form für 16. Soixante steht für 60."),
-          writeNumber(43,false,"Der Zehner heisst quarante. Für die drei Einer fügen Sie trois an.")]),
+          writeNumber(version,43,false,"Der Zehner heisst quarante. Für die drei Einer fügen Sie trois an.")]),
         section("Zahlen von 70 bis 100","Lesen und schreiben Sie Zahlen aus den letzten drei Zehnergruppen.",[
           readNumber(79,"soixante-dix-neuf","In soixante-dix-neuf stecken 60 und 19. Zusammen ergeben sie 79."),
-          writeNumber(81,false,"Vier Zwanziger und eins ergeben 81. Vor un fällt das s von vingt weg. In der Schweiz ist auch huitante et un gebräuchlich.")]),
+          writeNumber(version,81,false,"Vier Zwanziger und eins ergeben 81. Vor un fällt das s von vingt weg. Bei 81 folgt un direkt auf quatre-vingt.")]),
         section("Hunderter und Tausender","Achten Sie auf die Zahlengruppen und auf die Endungen.",[
           readNumber(19007,"dix-neuf mille sept","Vor mille hören Sie neunzehn Tausender. Danach steht nur sieben. Die letzte Gruppe muss drei Stellen haben, also 007."),
-          writeNumber(403012,false,"403’012 besteht aus 403 Tausendern und 12. Nach cent folgt trois, also bleibt cent ohne s. Mille bleibt immer gleich."),
-          writeNumber(1200,false,"Es sind 1’000 + 200. Mille steht allein. Die zwei Hunderter schliessen das Zahlwort ab und bekommen deshalb die Endung -s.")]),
+          writeNumber(version,403012,false,"403’012 besteht aus 403 Tausendern und 12. Nach cent folgt trois, also bleibt cent ohne s. Mille bleibt immer gleich."),
+          writeNumber(version,1200,false,"Es sind 1’000 + 200. Mille steht allein. Die zwei Hunderter schliessen das Zahlwort ab und bekommen deshalb die Endung -s.")]),
         section("Zahlen nach Gehör","Spielen Sie jede Zahl bis zu zweimal ab und tippen Sie die Ziffern ein.",[
           hearNumber(73,1,"In soixante-treize stecken 60 und 13. Das ergibt 73."),
           hearNumber(610045,2,"Vor mille stehen 610 Tausender. Nach mille folgen nur 45. Die Dreiergruppe am Ende lautet 045.")]),
         section("Zeigeruhren","Lesen Sie die angezeigte Uhrzeit und berücksichtigen Sie die Tageszeit.",[
           readClock(2,40),readClock(17,5)]),
-        section("Uhrzeiten hören und Fahrpläne lesen","Die ersten zwei Uhrzeiten hören Sie. Bei den nächsten zwei schreiben Sie die französische Durchsage selbst.",[
+        section("Uhrzeiten hören und Fahrpläne lesen",version === 1 ? "Die ersten zwei Uhrzeiten hören Sie. Bei den nächsten zwei schreiben Sie die französische Durchsage selbst." : "Die ersten zwei Uhrzeiten hören Sie. Danach schreiben Sie die französische Ansage zu einer Fahrplanzeit.",[
           hearTime(2,55,"Il est trois heures moins cinq du matin.","Drei Uhr morgens minus fünf Minuten ergibt 02:55.",1),
           hearTime(0,18,"Il est minuit dix-huit.","Minuit ist 00:00. Dix-huit ergänzt achtzehn Minuten.",2),
-          writeSchedule(21,9),writeSchedule(13,32)]),
+          writeSchedule(21,9),...(version === 1 ? [writeSchedule(13,32)] : [])]),
         section("Gesprächszeiten","Geben Sie die Zeit so an, wie Sie sie in einem Gespräch sagen würden. Ergänzen Sie die Tageszeit.",[
-          writeTalk(10,15),writeTalk(16,30),writeTalk(19,45)])
+          writeTalk(version,10,15),writeTalk(version,16,30),writeTalk(version,19,45),
+          ...(version === 1 ? [] : [revised(writeTalk(version,2,0))])])
       ]};
   }
 
-  z.getTests = () => [diagnosis(),...forms.map(practiceTest)].map(test => {
+  z.getTests = (version = 2) => [diagnosis(version),...forms.map(form => practiceTest(form,version))].map(test => {
+    test.version = version;
     test.sections.forEach((part,s) => part.items.forEach((item,i) => {
-      item.id = test.id + "-" + (s+1) + "-" + (i+1);
+      item.testVersion = version;
+      item.id = test.id + "-" + (s+1) + "-" + (i+1) + (item.idRevision ? "-v" + item.idRevision : "");
     }));
     return test;
   });

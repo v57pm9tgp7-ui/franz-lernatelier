@@ -22,13 +22,22 @@
     if (m < 10) endings.push("zéro " + words(m, true));
     return unique(start.flatMap(s => endings.map(e => s + " " + e)));
   }
-  function period(h) {
-    if (h < 12) return ["du matin"];
-    if (h < 18) return ["de l’après-midi"];
-    if (h === 18) return ["du soir", "de l’après-midi"];
-    return ["du soir"];
+  const periodForms = {
+    matin: ["du matin"],
+    "apres-midi": ["de l’après-midi"],
+    soir: ["du soir"],
+    nuit: ["la nuit", "de la nuit"]
+  };
+  function period(h, context) {
+    if (periodForms[context]) return periodForms[context];
+    if (h < 6) return [...periodForms.matin, ...periodForms.nuit];
+    if (h < 12) return periodForms.matin;
+    if (h < 18) return periodForms["apres-midi"];
+    if (h === 18) return [...periodForms.soir, ...periodForms["apres-midi"]];
+    if (h >= 22) return [...periodForms.soir, ...periodForms.nuit];
+    return periodForms.soir;
   }
-  function timeTalk(h, m) {
+  function timeTalk(h, m, context) {
     const next = m > 30;
     const base = (h + (next ? 1 : 0)) % 24;
     const special = base === 0 || base === 12;
@@ -44,10 +53,10 @@
       else if (m === 45) end = [" moins le quart", " moins un quart"];
       else if (next) end = [" moins " + words(60 - m, true), " moins " + words(60 - m, true) + minuteUnit(60 - m)];
       else end = [" " + words(m, true), " " + words(m, true) + minuteUnit(m)];
-      let day = period(base);
+      let day = period(h, context);
       if (named) day = [""];
       else if (special) day = base === 12 ? ["de midi"] : ["du soir"];
-      else if (h === 17 && base === 18) day = ["de l’après-midi", "du soir"];
+      else if (!context && h === 17 && base === 18) day = ["de l’après-midi", "du soir"];
       for (const e of end) for (const d of day) forms.push(start + e + (d ? " " + d : ""));
     }
     return unique(forms);
@@ -99,12 +108,12 @@
   }
   function chat(id,h,m,why) {
     const a = timeTalk(h,m);
-    return {id,prompt:"Sie verabreden sich für " + digi(h,m) + ". Schreiben Sie die Gesprächszeit auf Französisch mit dem passenden Viertel- oder Halbstundenausdruck und der Tageszeit. Bei midi und minuit genügt das Zeitwort mit dem Ausdruck.",answer:a[0],accept:a.slice(1),tip:m === 45 ? "Bis zur nächsten vollen Stunde fehlt eine Viertelstunde. Nennen Sie zuerst diese nächste Stunde." : (m === 30 ? "Eine halbe Stunde nach der vollen Stunde wird mit et demie ausgedrückt. Bei midi und minuit steht demi." : "Eine Viertelstunde nach der vollen Stunde heisst et quart."),why};
+    return {id,h,m,skill:"conversation",prompt:"Sie verabreden sich für " + digi(h,m) + ". Schreiben Sie die Gesprächszeit auf Französisch mit dem passenden Viertel- oder Halbstundenausdruck und der Tageszeit. Bei midi und minuit genügt das Zeitwort mit dem Ausdruck.",answer:a[0],accept:a.slice(1),tip:m === 45 ? "Bis zur nächsten vollen Stunde fehlt eine Viertelstunde. Nennen Sie zuerst diese nächste Stunde." : (m === 30 ? "Eine halbe Stunde nach der vollen Stunde wird mit et demie ausgedrückt. Bei midi und minuit steht demi." : "Eine Viertelstunde nach der vollen Stunde heisst et quart."),why};
   }
 
   const horlogeLesson = '<h3>Was zeigen die zwei Zeiger?</h3><p>Der <strong>kurze Zeiger</strong> zeigt die Stunde. Steht er zwischen zwei Zahlen, nehmen Sie die Zahl, an der er zuletzt vorbeigekommen ist. Der <strong>lange Zeiger</strong> zeigt die Minuten. Oben bei der 12 beginnt jede Stunde mit 00 Minuten.</p><p>Zählen Sie die grossen Striche in Fünferschritten. Die 1 bedeutet 05, die 2 bedeutet 10, die 3 bedeutet 15. Zwischen zwei Zahlen liegen fünf Minuten. Jeder kleine Strich zählt eine Minute.</p><h3>Lesen Sie diese Uhr Schritt für Schritt</h3>' + clock(16,37) + '<ol><li>Der kurze Zeiger steht zwischen 4 und 5. Die letzte volle Stunde war 4.</li><li>Der lange Zeiger steht zwei kleine Striche nach der 7. Rechnen Sie 7 × 5 + 2 = 37 Minuten.</li><li>Es ist <strong>Nachmittag</strong>. 4 + 12 = 16. Schreiben Sie <strong>16:37</strong>. Am frühen Morgen wäre es 04:37.</li></ol><h3>Mitternacht und Mittag</h3><p>Kurz nach Mitternacht zeigt der kurze Zeiger auf die 12 oder steht kurz danach. Digital beginnt diese Stunde mit <strong>00</strong>. Mittags steht bei gleicher Zeigerstellung <strong>12</strong>. Die Minuten bleiben beim Umrechnen gleich.</p>' + table("Angabe", "24-Stunden-Format", [["halb eins nachts", "00:30"],["halb eins mittags", "12:30"],["sieben Uhr abends", "19:00"]]);
   const horaireLesson = '<h3>Eine Zeit wie im Fahrplan sagen</h3><p>Lesen Sie von links nach rechts. Bei <strong>18:24</strong> kommt zuerst die Stunde <span lang="fr">dix-huit</span>, dann <span lang="fr">heures</span>, dann die Minuten <span lang="fr">vingt-quatre</span>. Zusammen ergibt das <strong lang="fr">dix-huit heures vingt-quatre</strong>. Die Stunden 13 bis 23 bleiben im Fahrplan erhalten.</p>' + table("Anzeige", "So sagen Sie es", [["01:08","une heure huit"],["13:05","treize heures cinq"],["18:24","dix-huit heures vingt-quatre"],["21:00","vingt et une heures"]]) + '<p><span lang="fr">Heure</span> ist weiblich. Es heisst <strong lang="fr">une heure</strong> und <strong lang="fr">vingt et une heures</strong>. Bei einer vollen Stunde lassen Sie die Minuten weg. Die Null in 05 müssen Sie beim Sprechen nicht mitlesen.</p><h3>Zwei kurze Zeitwörter</h3>' + table("Zeitpunkt", "Französisch", [["12:00 · Mittag","midi"],["00:00 · Mitternacht","minuit"],["00:06 · sechs Minuten nach Mitternacht","minuit six / zéro heure six"]]) + '<h3>Vom Hören zur digitalen Zeit</h3><p>Hören Sie zuerst die Stunde bis <span lang="fr">heure(s)</span> und dann die Minuten. <span lang="fr">Quatorze heures neuf</span> ergibt 14 und 9. Schreiben Sie die Minuten zweistellig, also <strong>14:09</strong>. Bei <span lang="fr">du soir</span> wandeln Sie die gehörte Alltagsstunde in die Abendstunde um. Aus <span lang="fr">sept heures et demie du soir</span> wird <strong>19:30</strong>.</p>';
-  const conversationLesson = '<h3>Im Gespräch eine Zeit vereinbaren</h3><p>Für <strong>20:15</strong> sagt eine Freundin <strong lang="fr">huit heures et quart du soir</strong>. Sie nennt die Stunde auf der Zwölfstundenuhr, den Ausdruck für die Minuten und die Tageszeit.</p>' + table("Ausgangspunkt", "Gesprächszeit", [["09:15 · Viertel nach neun","neuf heures et quart du matin"],["14:30 · halb drei","deux heures et demie de l’après-midi"],["20:45 · Viertel vor neun","neuf heures moins le quart du soir"]]) + '<h3>Wohin gehört die halbe Stunde?</h3><p>«Halb drei» bedeutet auf Deutsch eine halbe Stunde <em>vor</em> drei. Auf Französisch zählen Sie von der letzten vollen Stunde aus. 14:30 ist zwei Uhr <em>und eine halbe Stunde</em>, also <strong lang="fr">deux heures et demie</strong>. <span lang="fr">Heure</span> ist weiblich, deshalb endet <span lang="fr">demie</span> auf <strong>e</strong>.</p><h3>Bei :45 rücken Sie eine Stunde vor</h3><p>Um 16:45 fehlen 15 Minuten bis 17:00. Beginnen Sie mit fünf Uhr, ziehen Sie das Viertel ab und ergänzen Sie den Nachmittag. So entsteht <strong lang="fr">cinq heures moins le quart de l’après-midi</strong>. Bei :15 und :30 bleiben Sie bei der angezeigten Stunde.</p>' + table("Tageszeit", "Französisch", [["am Morgen","du matin"],["am Nachmittag","de l’après-midi"],["am Abend","du soir"]]) + '<p>Um zwölf gibt es die Wörter <span lang="fr">midi</span> und <span lang="fr">minuit</span>. Sie geben die Tageszeit bereits an. 12:30 heisst <strong lang="fr">midi et demi</strong>, 00:30 heisst <strong lang="fr">minuit et demi</strong>. Beide Wörter sind männlich, deshalb schreiben Sie hier <span lang="fr">demi</span> ohne Schluss-e.</p>';
+  const conversationLesson = '<h3>Im Gespräch eine Zeit vereinbaren</h3><p>Für <strong>20:15</strong> sagt eine Freundin <strong lang="fr">huit heures et quart du soir</strong>. Sie nennt die Stunde auf der Zwölfstundenuhr, den Ausdruck für die Minuten und die Tageszeit.</p>' + table("Ausgangspunkt", "Gesprächszeit", [["09:15 · Viertel nach neun","neuf heures et quart du matin"],["14:30 · halb drei","deux heures et demie de l’après-midi"],["20:45 · Viertel vor neun","neuf heures moins le quart du soir"]]) + '<h3>Wohin gehört die halbe Stunde?</h3><p>«Halb drei» bedeutet auf Deutsch eine halbe Stunde <em>vor</em> drei. Auf Französisch zählen Sie von der letzten vollen Stunde aus. 14:30 ist zwei Uhr <em>und eine halbe Stunde</em>, also <strong lang="fr">deux heures et demie</strong>. <span lang="fr">Heure</span> ist weiblich, deshalb endet <span lang="fr">demie</span> auf <strong>e</strong>.</p><h3>Bei :45 rücken Sie eine Stunde vor</h3><p>Um 16:45 fehlen 15 Minuten bis 17:00. Beginnen Sie mit fünf Uhr, ziehen Sie das Viertel ab und ergänzen Sie den Nachmittag. So entsteht <strong lang="fr">cinq heures moins le quart de l’après-midi</strong>. Bei :15 und :30 bleiben Sie bei der angezeigten Stunde.</p>' + table("Tageszeit", "Französisch", [["am Morgen","du matin"],["am Nachmittag","de l’après-midi"],["am Abend","du soir"],["in der Nacht","la nuit"]]) + '<p>Bei einer Uhrzeit nach Mitternacht hilft der Zusammenhang. Beim Erzählen von einer Nachtschicht passt etwa <span lang="fr">trois heures la nuit</span>. Als neutrale Zeitangabe ist <span lang="fr">trois heures du matin</span> ebenfalls gebräuchlich. Verlangt die Aufgabe ausdrücklich den Ausdruck für «in der Nacht», wählen Sie <span lang="fr">la nuit</span>.</p><p>Um zwölf gibt es die Wörter <span lang="fr">midi</span> und <span lang="fr">minuit</span>. Sie geben die Tageszeit bereits an. 12:30 heisst <strong lang="fr">midi et demi</strong>, 00:30 heisst <strong lang="fr">minuit et demi</strong>. Beide Wörter sind männlich, deshalb schreiben Sie hier <span lang="fr">demi</span> ohne Schluss-e.</p>';
 
   const horloge = [
     analogue("clk-1",7,5,"Morgen","Am Morgen bleibt die letzte volle Stunde 7."),
