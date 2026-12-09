@@ -104,9 +104,10 @@ test('Week 50 opens every lesson step, restores progress, and links to the share
   try {
     const week = p.w.FRANZ_MODULES.find(item => item.week === 50);
     assert.equal(week.storageKey, key);
-    assert.match(p.get('#onedrive').textContent, /Kann bearbeiten/);
-    assert.match(p.get('#onedrive').textContent, /Kann anzeigen/);
-    assert.equal(p.get('#continue').hash, '#onedrive');
+    assert.equal(p.get('[data-page]:not([hidden])').id, 'ablage');
+    assert.match(p.get('#teams').textContent, /Abgabe Franzprojekt/);
+    assert.match(p.get('#ablage').textContent, /Abgabebestätigung/);
+    assert.equal(p.get('#continue').hash, '#teams');
     for (const step of week.missionList) {
       await p.go(step.anchor);
       assert.equal(p.d.querySelectorAll('[data-page]:not([hidden])').length, 1);

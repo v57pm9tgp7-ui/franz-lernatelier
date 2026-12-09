@@ -27,24 +27,24 @@ window.FRANZ_MODULES = [
   {
     id: 'woche-50-2026', week: 50, schoolYear: '2026/27', topicId: 'calendrier-projet-2026',
     title: 'Ça, c’est nous !', subtitle: 'Den französischen Beitrag fertigstellen',
-    description: 'Stellen Sie Ihren Beitrag fertig, proben Sie beide Rollen und überarbeiten Sie eine Stelle. Legen Sie die Endfassung im geteilten OneDrive-Ordner ab.',
+    description: 'Stellen Sie Ihren Beitrag fertig, proben Sie beide Rollen und überarbeiten Sie eine Stelle. Geben Sie die Endfassung im Franzteam in der Aufgabe «Abgabe Franzprojekt» ab.',
     homeLead: 'Heute wird aus Ihrem Entwurf ein ganzer Beitrag. Abgabe ist am Montagabend, 14. Dezember 2026.',
     status: 'current', href: 'module/woche-50/', duration: '90 Minuten', missions: 7, ownTraining: true,
     get storageKey() {
       return window.FRANZ_MODULES.find(item => item.week === 48).storageKey.replace('W48_', 'W50_');
     },
     get levels() { return window.FRANZ_MODULES.find(item => item.week === 49).levels; },
-    facts: ['Zwei eigene Stimmen', 'Rückmeldung von Herrn Marti', 'Abgabe in OneDrive'],
-    tags: ['Französisch sprechen', 'Projektarbeit', 'OneDrive'],
+    facts: ['Zwei eigene Stimmen', 'Rückmeldung von Herrn Marti', 'Abgabe in Teams'],
+    tags: ['Französisch sprechen', 'Projektarbeit', 'Teams'],
     visual: {number: '50', phraseA: 'On se retrouve où ?', phraseB: 'Devant la gare !'},
     heroLogo: 'module/woche-44/assets/BFF.png',
     missionList: [
       {id:1, anchor:'einstieg', title:'Arbeit zu zweit aufteilen', description:'Öffnen Sie den bisherigen Plan und vereinbaren Sie für beide eine erste Aufgabe.', time:'Min. 0–5', form:'Im Team'},
-      {id:2, anchor:'onedrive', title:'OneDrive-Ordner freigeben', description:'Geben Sie Ihrem Team Bearbeitungsrechte und Herrn Marti Lesezugriff. Prüfen Sie die Freigabe am zweiten Gerät.', time:'Min. 5–12', form:'An zwei Geräten'},
+      {id:2, anchor:'teams', title:'Die Aufgabe im Franzteam finden', description:'Öffnen Sie in Teams unter «Aufgaben» die Aufgabe «Abgabe Franzprojekt». Klären Sie, welche Dateien zu Ihrem Produkt gehören.', time:'Min. 5–12', form:'Im Team'},
       {id:3, anchor:'umsetzen', title:'Den ganzen Beitrag umsetzen', description:'Ergänzen Sie die fehlenden Teile. Spielen Sie Herrn Marti einen kurzen Ausschnitt vor.', time:'Min. 12–45', form:'Im Team'},
       {id:4, anchor:'probe', title:'Beide Rollen laut proben', description:'Sprechen Sie den ganzen Dialog mit Bildern, Ton oder Requisiten durch.', time:'Min. 45–58', form:'Im Team'},
       {id:5, anchor:'verbessern', title:'Eine Stelle verbessern', description:'Setzen Sie einen Tipp von Herrn Marti um und proben Sie die Stelle im Zusammenhang.', time:'Min. 58–73', form:'Im Team'},
-      {id:6, anchor:'ablage', title:'Endfassung ablegen und prüfen', description:'Öffnen Sie die abgelegte Datei mit dem zweiten Schulkonto. Prüfen Sie Inhalt, Ton und Reihenfolge.', time:'Min. 73–82', form:'An zwei Geräten'},
+      {id:6, anchor:'ablage', title:'Endfassung prüfen und in Teams abgeben', description:'Prüfen Sie Bild und Ton. Hängen Sie das fertige Produkt an die Teamsaufgabe an, klicken Sie auf «Abgeben» und prüfen Sie die Bestätigung.', time:'Min. 73–82', form:'Im Team'},
       {id:7, anchor:'absprachen', title:'Die Abgabe bis Montag vereinbaren', description:'Halten Sie im Projektplan fest, wer was bis wann erledigt, hochlädt und kontrolliert.', time:'Min. 82–90', form:'Im Team'}
     ],
     navigation: {training:'#sprechhilfe', more:[['Sprachhilfe für die Probe','#sprechhilfe']]},

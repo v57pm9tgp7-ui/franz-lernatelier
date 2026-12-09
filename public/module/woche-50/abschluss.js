@@ -47,14 +47,15 @@
   }
 
   function showPage(moveFocus = false) {
-    const target = pages.find(page => '#' + page.id === location.hash) || pages[0];
+    const hash = location.hash === '#onedrive' ? '#ablage' : location.hash;
+    const target = pages.find(page => '#' + page.id === hash) || pages[0];
     for (const page of pages) page.hidden = page !== target;
     loadProgress();
     showProgress();
     progressNote.hidden = target.id === 'start' || target.id === 'sprechhilfe';
     progressNote.textContent = canStore
-      ? 'Häkchen merken Ihren Arbeitsstand in diesem Browser. Die Abgabe erfolgt im geteilten OneDrive-Ordner.'
-      : 'Die Häkchen bleiben nur während dieses Besuchs erhalten. Sichern Sie Ihre Arbeit im geteilten OneDrive-Ordner.';
+      ? 'Häkchen merken Ihren Arbeitsstand in diesem Browser. Geben Sie Ihr Produkt in der Teamsaufgabe «Abgabe Franzprojekt» ab.'
+      : 'Die Häkchen bleiben nur während dieses Besuchs erhalten. Geben Sie Ihr Produkt in der Teamsaufgabe «Abgabe Franzprojekt» ab.';
     if (target.id === 'einstieg') {
       const previous = catalog.find(item => item.week === 49);
       const excerpt = read(previous.storageKey + ':teamplan').next;
