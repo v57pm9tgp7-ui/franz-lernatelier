@@ -1,3 +1,5 @@
+@import url('maison.css') screen;
+
 /* Franz Lernatelier · Typografie 3.1
    Verbindlicher Lesbarkeitsstandard ab Woche 36/37.
    Lern- und Erklaertexte duerfen nicht mehr als Kleinschrift behandelt werden. */
@@ -644,5 +646,88 @@ body.view-large :is(.level-card,.level-select-card,.mission-card,.reserve-card,.
     --ui-type-body:19px;
     --ui-type-control:18px;
     --ui-type-help:18px;
+  }
+}
+
+/* Passeport de français · Wochen 36–38. Die Sprechkarten behalten ihr Drucklayout. */
+@media screen {
+  body:has(> .app-main) {
+    font-family:var(--fa-text)!important;
+  }
+  body:has(> .app-main):not(.view-contrast) {
+    background:var(--fa-ground)!important;
+    color:var(--fa-ink)!important;
+  }
+  .topbar .brand :is(.brand-mark,.brand-france-logo) {
+    width:44px!important; min-width:44px!important; height:44px!important;
+    background:white url('signet.svg') center / contain no-repeat!important;
+    border-radius:0!important; font-size:0;
+  }
+  .topbar .brand :is(.brand-mark,.brand-france-logo)::after,
+  .topbar .brand-france-logo svg { display:none; }
+  .topbar .brand-title { color:var(--fa-ink); font-weight:700; }
+  .topbar .brand-subtitle { font-weight:400; }
+  .app-main :is(.hero,.path-hero,.selection-hero,.training-hero,.mission-hero,.task-banner) h1 {
+    font-family:var(--fa-display); font-weight:700!important;
+    text-wrap:balance; overflow-wrap:anywhere;
+  }
+  body:not(.view-contrast) .app-main :is(.hero,.path-hero,.selection-hero,.training-hero,.mission-hero) h1 {
+    color:var(--fa-ink)!important;
+  }
+  body:not(.view-contrast) .app-main :is(.hero,.path-hero,.selection-hero,.training-hero) {
+    border-color:var(--fa-line)!important; border-radius:1rem!important;
+    box-shadow:var(--fa-shadow)!important;
+  }
+  body:not(.view-contrast) .app-main :is(.hero,.path-hero,.selection-hero,.training-hero) .eyebrow,
+  body:not(.view-contrast) .app-main .section-kicker { color:var(--fa-red)!important; }
+  .app-main .france-hero .selection-copy { border:0!important; }
+  .app-main .france-hero .selection-side { min-height:0; }
+  .app-main .france-hero .selection-side::after { content:none; }
+  body:not(.view-contrast) .app-main :is(.hero-tags,.hero-rules) li {
+    color:var(--fa-muted)!important; background:var(--fa-ground)!important;
+    border-radius:.45rem!important;
+  }
+  .app-main .atelier-nav { border-color:var(--fa-line); box-shadow:var(--fa-shadow); }
+  .app-main .atelier-picker select { font-family:var(--fa-text); border-radius:.6rem; }
+  .app-main .atelier-path strong { color:var(--fa-ink); }
+  .app-main .atelier-path :is(a,button) { color:var(--fa-blue); text-underline-offset:.2em; }
+  body:not(.view-contrast) :is(.app-main .primary-btn,.atelier-step-buttons button:last-child):enabled {
+    background:var(--fa-blue)!important; border-color:var(--fa-blue)!important;
+    color:white!important; border-radius:.6rem!important;
+  }
+  body:not(.view-contrast) :is(.app-main .primary-btn,.atelier-step-buttons button:last-child):enabled:hover {
+    background:var(--fa-ink)!important; border-color:var(--fa-ink)!important;
+  }
+  body:not(.view-contrast) .topbar :is(.level-chip,.top-action:not(.app-link)):hover,
+  body:not(.view-contrast) .app-main :is(.secondary-btn,.atelier-step-buttons button:not(:last-child)):enabled:hover {
+    background:var(--fa-soft)!important; border-color:var(--fa-blue)!important; color:var(--fa-blue)!important;
+  }
+  .app-main :is(.mission-card,.overview-task,.activity-card,.trainer-card,.start-panel) {
+    border-radius:.85rem!important;
+  }
+  body:not(.view-contrast) .app-main :is(.mission-card,.overview-task):not(.is-done,.is-working,.is-w38-last)
+      :is(.mission-number,.overview-number) {
+    color:var(--fa-blue)!important; background:var(--fa-soft)!important; border-radius:50%!important;
+  }
+  body:not(.view-contrast) .app-main .mission-card .go { color:var(--fa-blue)!important; }
+  .app-main .mission-card.is-w38-last .mission-state { background:#fff0bf!important; color:#725000!important; }
+}
+
+/* Das Bild erhält auf breiten Bildschirmen einen eigenen Platz neben dem Text. */
+@media screen and (min-width:1120px) and (forced-colors:none) {
+  body:not(.view-focus,.view-large,.view-contrast) .app-main #startScreen > .hero {
+    display:grid!important; grid-template-columns:minmax(0,1fr) 36%!important;
+    padding:0!important;
+  }
+  body:not(.view-focus,.view-large,.view-contrast) .app-main #startScreen > .hero .hero-copy {
+    min-width:0; padding:clamp(26px,2.5vw,48px)!important;
+  }
+  body:not(.view-focus,.view-large,.view-contrast) .app-main #startScreen > .hero::after,
+  body:not(.view-focus,.view-large,.view-contrast) .app-main .france-hero .selection-side::before {
+    content:""; background:var(--fa-soft) url('montmartre.webp') 60% center / cover no-repeat;
+    pointer-events:none;
+  }
+  body:not(.view-focus,.view-large,.view-contrast) .app-main .france-hero .selection-side::before {
+    align-self:stretch; height:clamp(125px,10vw,195px); border-radius:.65rem;
   }
 }

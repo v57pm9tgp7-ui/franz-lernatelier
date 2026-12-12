@@ -1,3 +1,4 @@
+@import url("maison.css") screen;
 
 :root{--ink:#10233f;--soft:#526477;--navy:#0b315f;--navy2:#08264a;--teal:#177c73;--green:#20865d;--green-soft:#e9f6ef;--gold:#e9a434;--gold-soft:#fff6df;--red:#b83c43;--line:#d7dfdc;--canvas:#f4f6f7;--shadow:0 14px 38px rgba(14,43,66,.09)}
 *{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--ink);font-family:"Segoe UI",Aptos,Arial,sans-serif;font-size:17px;line-height:1.5}.tricolore{height:5px;display:grid;grid-template-columns:1fr 1fr 1fr;position:fixed;inset:0 0 auto;z-index:100}.tricolore i:nth-child(1){background:#0055a4}.tricolore i:nth-child(2){background:#fff}.tricolore i:nth-child(3){background:#ef4135}
@@ -16,3 +17,18 @@
 .teacher-controls-link:hover{border-color:#1d8077;background:#e9f8f3}.teacher-controls-icon{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;background:#177c73;color:white;font-size:23px;font-weight:900;flex-shrink:0}
 .teacher-controls-link strong,.teacher-controls-link small{display:block}.teacher-controls-link strong{font-size:19px}.teacher-controls-link small{font-size:13px;color:#60778b}.teacher-controls-link>span:last-child{margin-left:auto;font-weight:850;white-space:nowrap}
 @media(max-width:580px){.teacher-controls-link{padding:13px}.teacher-controls-link>span:last-child{display:none}}
+
+@media screen {
+  :root{--navy:var(--fa-ink);--ink:var(--fa-ink);--soft:var(--fa-muted);--line:var(--fa-line);--canvas:var(--fa-ground);--shadow:var(--fa-shadow)}
+  body,button,input,select,textarea{font-family:var(--fa-text)}
+  .teacher-mark{background:white url(signet.svg) center/contain no-repeat;color:transparent;border-radius:0}
+  .teacher-brand strong{letter-spacing:-.04em;font-size:1.23rem}
+  .teacher-brand small{color:var(--fa-muted);font-weight:400}
+  .teacher-hero{border-radius:1.25rem;background:var(--fa-ink)}
+  .teacher-hero h1{font:700 clamp(2rem,3.4vw,3rem)/1.12 var(--fa-display);letter-spacing:-.04em}
+  .teacher-hero .eyebrow{color:#d7e5ff;font-size:.875rem}
+  .teacher-topbar{flex-wrap:wrap}
+  .teacher-topbar .control-head-right{flex-wrap:wrap;gap:.65rem}
+  .teacher-tabs button,.group-switch button{border-radius:.8rem}
+  :where(a,button,input,select,textarea,summary):focus-visible{outline:3px solid var(--fa-blue);outline-offset:3px;box-shadow:0 0 0 3px white}
+}

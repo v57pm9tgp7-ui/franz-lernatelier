@@ -1,3 +1,4 @@
+@import url("maison.css") screen;
 /* Palette and type from the original September atelier. The same rules also
    cover nested activities, print companions and the shared training tools. */
 html[data-atelier-page] {
@@ -31,7 +32,7 @@ html[data-atelier-page] ::selection { background:#d9eaff; color:#102c48; }
 .af-frame { position:relative; z-index:9; line-height:1.4; color:var(--af-ink); font:1rem/1.4 var(--af-font); }
 .af-frame *, .af-roadmap * { box-sizing:border-box; }
 .af-top { position:relative; background:white; border-block-end:1px solid var(--af-line); }
-.af-top::before { content:""; display:block; height:4px; background:linear-gradient(to right,#0055a4 0 33.33%,#fff 33.33% 66.67%,#ef4135 66.67%); }
+.af-top::before { content:""; display:block; height:4px; background:linear-gradient(to right,var(--af-blue) 0 33.33%,#fff 33.33% 66.67%,var(--af-red) 66.67%); }
 .af-inner { width:min(100%,var(--af-width)); margin-inline:auto; padding-inline:var(--af-gutter); }
 .af-mast { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.6rem 1rem; padding-block:.72rem; }
 .af-brand { display:inline-flex; align-items:center; color:var(--af-ink); gap:.62rem; min-width:0; text-decoration:none; }
@@ -116,7 +117,7 @@ html[data-atelier-page] .af-roadmap { margin-block:1.45rem; }
 .af-step-list small { display:block; color:var(--af-secondary); font-weight:500; }
 .af-step-list .af-next .af-step-number { background:var(--af-navy); color:white; }
 .af-step-list .af-complete .af-step-number { background:#e2f2e9; color:#166748; }
-html.af-contrast { --af-line:#8193a7; --af-secondary:#243b52; }
+html.af-contrast { --af-line:#637795; --af-secondary:#1a2c44; }
 @media (max-width:900px) {
   .af-step-list { grid-template-columns:repeat(2,minmax(0,1fr)); }
   html[data-atelier-week="47"] .steps { grid-template-columns:repeat(2,minmax(0,1fr)); }
@@ -192,3 +193,186 @@ html[data-atelier-page] body { min-width:0; }
 .af-step-detail { display:block; margin:.18rem 0; color:var(--af-ink); font-size:1rem; font-weight:400; line-height:1.45; }
 html[data-atelier-week="45"] .phasehead { padding:clamp(1.1rem,2.5vw,2rem); background:white; border:1px solid var(--af-line); border-radius:.8rem; }
 html[data-atelier-week="45"] .phasehead .eyebrow { color:var(--af-red); }
+
+/* L'atelier · Bildschirmansicht für alle Wochen, Trainer und neue Vorlagen.
+   Die Druckfassungen und die Farben der Übungsauswertung bleiben eigenständig. */
+@media screen {
+  html[data-atelier-page]{
+    --af-ink:var(--fa-ink);--af-navy:var(--fa-ink);--af-secondary:var(--fa-muted);--af-line:var(--fa-line);
+    --af-canvas:var(--fa-ground);--af-blue:var(--fa-blue);--af-soft:var(--fa-soft);--af-red:var(--fa-red);
+    --af-font:var(--fa-text);--af-width:calc(1312px + 2 * var(--af-gutter));--af-gutter:clamp(1rem,4vw,4.5rem);
+  }
+  html[data-atelier-page][data-atelier-large="true"]{--af-width:calc(1440px + 2 * var(--af-gutter))}
+  html[data-atelier-page] :is(main,.outer,.shell,.wrap,.stage) :where(button,a,label,li,p,summary,h1,h2,h3,small){overflow-wrap:anywhere}
+  html[data-atelier-page] :is(.af-inner,.af-brand,.af-brand>span,.af-actions,.af-directions,.af-control){min-width:0;max-width:100%;overflow-wrap:anywhere}
+  html[data-atelier-page] .af-top::before,.af-frame .af-mark::after{display:none}
+  .af-mast{min-height:80px}
+  .af-frame .af-mark{background:white url(signet.svg) center/contain no-repeat;border-radius:0;color:transparent;width:2.55rem;height:2.45rem}
+  .af-brand strong{letter-spacing:-.045em}
+  .af-brand small{font-size:.81rem;font-weight:400}
+  .af-frame .af-control,.af-frame select{font-size:.91rem;padding:.56rem .85rem;border-radius:.62rem;line-height:1.38;border-color:#bccbe0;color:var(--fa-ink);text-align:center}
+  .af-frame .af-control{min-width:44px}
+  .af-frame .af-control:hover,.af-frame .af-help[open] summary,.af-frame [aria-pressed="true"]{border-color:#9bb6f9;background:var(--fa-soft);color:var(--fa-blue)}
+  .af-frame .af-school{width:2.65rem;height:2.65rem;margin-left:.66rem;flex:none}
+  .af-frame .af-help-copy{border-radius:.85rem;box-shadow:0 10px 40px #102a5c20}
+  .af-frame .af-help-copy a,.af-frame .af-path a{color:var(--fa-blue);font-weight:700;text-decoration:none}
+  .af-frame .af-help-copy a:hover,.af-frame .af-path a:hover{text-decoration:underline}
+  .af-nav{box-shadow:0 4px 12px #14366706}
+  .af-nav .af-inner{padding-block:.6rem .75rem}
+  .af-frame .af-path{font-size:.84rem;line-height:1.35;margin-bottom:.52rem}
+  .af-frame [data-af-place]{color:var(--fa-muted)}
+  .af-frame select{appearance:none;cursor:pointer;text-align:start;background:white var(--fa-chevron) no-repeat right .62rem center/1rem;padding-inline:.8rem 2rem;text-overflow:ellipsis}
+  .af-frame select:hover{border-color:var(--fa-blue)}
+  .af-frame [data-af-week]{color:var(--fa-blue);background-color:var(--fa-soft);border-color:#ccdaf5}
+  .af-frame .af-directions{justify-content:flex-end;flex:0 1 auto}
+  .af-frame .af-directions>.af-control:last-child:not(:only-child){background:var(--fa-blue);border-color:var(--fa-blue);color:white}
+  .af-frame .af-directions>.af-control:last-child:not(:only-child):hover{background:var(--fa-dark)}
+  .af-frame .af-control[data-af-return]{background:var(--fa-soft);color:var(--fa-blue)}
+  html[data-atelier-page] .af-frame~:is(main,.outer,.wrap,.shell,.atelier-shell){margin-block-start:clamp(1rem,2.5vw,2rem)}
+  html[data-atelier-page] .af-frame~#main:is(main){padding-block-start:0;margin-block-start:clamp(1rem,2.5vw,2rem)}
+  html[data-atelier-page] #main :is(.wk-hero,.wk-heading,.wk-panel,.w48-intro,.w48-box,.step-end),
+  html[data-atelier-page] :is(.hero,.weekHero,.pagehead,.head,.page-intro,.af-intro,.af-work):has(h1){
+    border-radius:1.08rem;border-color:var(--fa-line);box-shadow:var(--fa-shadow)
+  }
+  html[data-atelier-page] :is(.hero,.weekHero,.pagehead,.head,.page-intro,.af-intro,.wk-hero,.w48-intro,.wk-heading,.phasehead,.intro) h1,
+  html[data-atelier-page] #main :is(.wk-hero,.wk-heading,.pagehead,.intro,.hero,.w48-intro) h1,
+  html[data-atelier-tool] main>h1{
+    font-family:var(--fa-display);font-weight:700;line-height:1.12;letter-spacing:-.043em;text-wrap:pretty
+  }
+  html[data-atelier-page] #main :is(.wk-hero,.w48-intro) h1{font-size:clamp(2rem,4.25vw,3.3rem);margin:.25em 0}
+  html[data-atelier-page] #main .wk-heading h1{font-size:clamp(1.8rem,3.3vw,2.47rem)}
+  html[data-atelier-page] #main :is(.wk-hero,.wk-heading,.w48-intro,.pagehead) :is(.kicker,.w48-label){
+    display:block;font-size:.81rem;line-height:1.5;letter-spacing:.075em;text-transform:uppercase;font-weight:700;color:var(--fa-red)
+  }
+  html[data-atelier-page] :is(.wk-heading,.wk-hero,.w48-intro,.wk-columns,.wk-pair,.wk-panel,.wk-sample,.step-end,.wk-actions,.wk-exchange)>*{min-width:0}
+  html[data-atelier-page] #main :is(.wk-hero,.wk-heading,.w48-intro){padding:clamp(1.25rem,2.7vw,2.3rem)}
+  html[data-atelier-page] #main :is(.wk-hero>div,.wk-heading,.w48-intro>div)>p:not(.kicker){color:var(--fa-muted)}
+  html[data-atelier-page] #main .wk-hero{gap:1.65rem;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+  html[data-atelier-page] #main :is(.wk-sample,.w48-quote){
+    position:relative;border-radius:.82rem;border:1px solid #e8d8b9;background:#fff8ec;
+    padding:1.3rem 1.22rem 1.15rem;overflow:hidden;color:var(--fa-ink)
+  }
+  html[data-atelier-page] #main :is(.wk-sample,.w48-quote)::before{
+    content:"";position:absolute;inset:0 0 auto;height:6px;background:repeating-linear-gradient(-52deg,var(--fa-blue) 0 10px,transparent 10px 19px,var(--fa-coral) 19px 29px,transparent 29px 38px)
+  }
+  html[data-atelier-page] #main .wk-sample h2{margin:0 0 .5rem;font-size:1.22rem}
+  html[data-atelier-page] #main .wk-sample p{font-size:.98rem;line-height:1.48}
+  html[data-atelier-page] #main .wk-sample time{font-size:1.05rem;color:#983529}
+  html[data-atelier-page] #main :is(.wk-sample,.wk-panel,.wk-actions) a:not(.btn){color:var(--fa-blue);font-weight:700}
+  html[data-atelier-page] #main .wk-sample a{display:inline-block}
+  html[data-atelier-page] #main .w48-quote{font:700 1.7rem/1.4 var(--fa-display);letter-spacing:-.03em}
+  html[data-atelier-page] #main :is(.wk-panel,.wk-sample) :is(.wk-example,.wk-note,.wk-prompt,.plan-pattern){border-radius:.16rem .6rem .6rem .16rem}
+  html[data-atelier-page] #main .wk-aid{background:#f1f6ff;border:1px solid #cdddfb}
+  html[data-atelier-page] #main .wk-aid h2{color:#163fa1}
+  html[data-atelier-page] #main .wk-panel h2{font-size:clamp(1.22rem,2.1vw,1.52rem)}
+  html[data-atelier-page] #main .wk-tick{cursor:pointer}
+  html[data-atelier-page] #main .wk-tick input{accent-color:var(--fa-green)}
+  html[data-atelier-page] #main .step-end:has(.wk-tick input:checked){background:var(--fa-mint);border-color:#a1d4bf}
+  html[data-atelier-page] #main :is(.wk-panel,.wk-heading,.wk-hero,.step-end) .btn{border-radius:.64rem;font-size:.95rem;padding:.68rem 1rem;white-space:normal}
+  html[data-atelier-page] #main .btn.primary,html[data-atelier-page] .hero .btn.primary,html[data-atelier-page] .af-start,html[data-atelier-week] .weekHero .btn.light{
+    background:var(--fa-blue);color:white;border-color:var(--fa-blue);border-radius:.64rem;box-shadow:0 3px 7px #194bc617
+  }
+  html[data-atelier-page] #main .btn.primary:hover,html[data-atelier-page] .af-start:hover{background:var(--fa-dark)}
+  html[data-atelier-page] .af-roadmap{margin-block:1.4rem 1.7rem}
+  .af-roadmap .af-roadmap-head{margin-bottom:.84rem}
+  .af-roadmap .af-roadmap-head h2{font-size:1.48rem}
+  .af-roadmap .af-step-list{gap:.72rem}
+  .af-roadmap .af-step-list a{border-radius:.88rem;gap:.75rem;line-height:1.32;padding:1rem;font-size:1rem;box-shadow:var(--fa-shadow)}
+  .af-roadmap .af-step-list small{font-size:.84rem;margin-top:.3rem;font-weight:400;line-height:1.45}
+  .af-roadmap .af-step-list a>.af-step-number{border-radius:50%;background:#eef2f8;color:var(--fa-muted);font-size:.86rem}
+  .af-roadmap .af-step-list a.af-next{background:var(--fa-soft);color:var(--fa-blue);border-color:#becffa}
+  .af-roadmap .af-step-list a.af-next .af-step-number{background:var(--fa-blue);color:white}
+  .af-roadmap .af-step-list a.af-complete{background:var(--fa-mint);border-color:#b7dece;color:var(--fa-green)}
+  .af-roadmap .af-step-list a.af-complete .af-step-number{background:var(--fa-green);color:white}
+  .af-roadmap .af-step-list a>span:last-child{font-size:0;width:9px;height:9px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg)}
+  .af-roadmap .af-step-list a:hover{border-color:var(--fa-blue);background:#f5f8ff;color:var(--fa-blue)}
+  html[data-atelier-tool] .stage{--blue:var(--fa-blue);--ink:var(--fa-ink);--line:var(--fa-line);--pale:var(--fa-soft);--muted:var(--fa-muted);--round:1rem}
+  html[data-atelier-tool] .stage .local-menu a[aria-current]{color:var(--fa-blue)}
+  html[data-atelier-tool] .stage :is(.card,.sheet,.workspace){box-shadow:var(--fa-shadow)}
+  html[data-atelier-tool] .stage .clock-demo{background-color:#edf3ff;border-color:#d5e1fb}
+  html[data-atelier-tool] .stage #main .clock-demo p{background:transparent}
+  html[data-atelier-tool] #main .training-nav a{border-color:var(--fa-blue);color:var(--fa-ink)}
+  html[data-atelier-tool] #main :is(.exercise-tiles button,.launch-choice){border-radius:.75rem}
+  html[data-atelier-tool] #main .launch-main h2{font-family:var(--fa-display);font-weight:700}
+  html[data-atelier-tool] #main .launch-main{background:var(--fa-ink)}
+  html[data-atelier-tool] #main .launch-main #quickRound{background:#fff;color:var(--fa-ink);border-color:white;border-radius:.6rem}
+  html[data-atelier-tool] #main .launch-main #quickRound:hover{background:var(--fa-soft)}
+  html[data-atelier-page] :is(a,button,input,textarea,select,summary):focus-visible{outline:3px solid var(--fa-blue);outline-offset:3px;box-shadow:0 0 0 3px white}
+  html.af-contrast :is(.af-control,.af-step-list a,.af-frame select,#main .wk-aid,#main .wk-sample){border-color:var(--fa-line)}
+}
+@media screen and (max-width:1050px){
+  .af-roadmap .af-step-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .af-frame .af-row:has([data-af-return]){display:grid;grid-template-columns:minmax(8.25rem,.5fr) minmax(0,1.6fr)}
+  .af-frame .af-directions{grid-column:1/-1}
+  .af-frame .af-row:not(:has([data-af-exercise])){display:flex;flex-wrap:wrap}
+  .af-frame .af-row:not(:has([data-af-exercise])) [data-af-week]{width:auto;max-width:100%}
+  .af-top .af-actions{flex-wrap:wrap}
+  html[data-atelier-page] .af-frame .af-mast{gap:.6rem}
+}
+@media screen and (max-width:900px){
+  html[data-atelier-page] #main .wk-hero{grid-template-columns:minmax(0,1fr);gap:1rem}
+  html[data-atelier-page] #main .wk-hero .wk-sample{margin-top:0}
+  html[data-atelier-page] .af-frame .af-row:has([data-af-exercise]){display:grid;grid-template-columns:minmax(8.25rem,.5fr) minmax(0,1.6fr);gap:.5rem}
+  .af-frame .af-row select{width:100%}
+  .af-frame .af-actions .af-school{display:none}
+  .af-frame .af-row .af-directions{grid-column:1/-1}
+  .af-frame .af-mast .af-control{padding:.45rem .68rem}
+  .af-frame .af-actions{position:relative}
+  .af-frame .af-help{position:static}
+  .af-frame .af-help-copy{right:0;left:auto;width:min(19rem,100%)}
+  html[data-atelier-page] #main .wk-columns{grid-template-columns:minmax(0,1fr)}
+  .af-nav{position:static}
+  html[data-atelier-page]{scroll-padding-top:1rem}
+}
+@media screen and (max-width:700px){
+  .af-roadmap .af-step-list{grid-template-columns:minmax(0,1fr)}
+  .af-roadmap .af-step-list a{padding:.88rem .84rem;gap:.6rem}
+  .af-frame .af-directions .af-control{flex:1 1 auto;padding:.44rem .63rem}
+  .af-frame .af-directions .af-control[data-af-return]{flex-basis:100%}
+  .af-frame .af-control,.af-frame select{font-size:max(.87rem,16px)}
+  .af-frame .af-brand{flex-basis:100%}
+  .af-frame .af-actions{width:100%}
+  .af-frame .af-actions>*{flex:1 1 auto}
+  .af-frame .af-help .af-control{width:100%}
+  .af-frame .af-actions .save-chip{flex-basis:100%}
+  .af-frame .af-help-copy{width:100%}
+  .af-frame .af-mark{width:2.2rem;height:2.1rem}
+  .af-frame .af-brand strong{font-size:1rem}
+  .af-frame .af-mast{padding-block:.62rem}
+  .af-frame .af-nav .af-inner{padding-block:.5rem}
+  html[data-atelier-page] #main :is(.wk-hero,.wk-heading,.wk-panel,.step-end,.w48-intro){padding:1rem}
+  html[data-atelier-page] #main .wk-sample{padding:1rem}
+  html[data-atelier-page] #main :is(.wk-heading,.wk-hero,.w48-intro) h1{font-size:clamp(1.65rem,7.4vw,2rem)}
+  html[data-atelier-page] #main .wk-hero .btn.primary{width:100%}
+  html[data-atelier-page] #main .wk-pair{grid-template-columns:minmax(0,1fr)}
+  html[data-atelier-page] #main .step-end{gap:.75rem}
+  html[data-atelier-page] #main .step-end .btn{width:100%}
+  html[data-atelier-tool] .stage #main .hero h1{font-size:clamp(1.75rem,7.4vw,2.4rem)}
+}
+@media screen and (max-width:500px){
+  html[data-atelier-page] .af-frame .af-row:has([data-af-exercise]){grid-template-columns:minmax(0,42fr) minmax(0,58fr);gap:.35rem}
+  html[data-atelier-page] .af-frame select{padding-inline:.5rem 1.58rem;background-position:right .34rem center}
+  html[data-atelier-large=true] .af-frame .af-row:has([data-af-exercise]){grid-template-columns:minmax(0,1fr)}
+  html[data-atelier-page] .af-frame .af-path{font-size:.8rem}
+  html[data-atelier-page] .af-frame .af-control{padding-inline:.54rem}
+  html[data-atelier-page] .af-frame .af-actions{gap:.35rem}
+}
+@media screen and (max-width:760px){
+  html[data-atelier-page] .foot>div{flex-wrap:wrap;gap:.7rem 1rem}
+  html[data-atelier-page] .foot>div>*{min-width:0;overflow-wrap:anywhere}
+  html[data-atelier-page] .foot>div>span:first-child{width:100%}
+  html[data-atelier-week="50"] #main [data-page]{scroll-margin-top:8.6rem}
+  html[data-atelier-page] .af-frame .af-row:not(:has([data-af-exercise])){display:grid;grid-template-columns:minmax(0,1fr)}
+  html[data-atelier-page] .af-frame .af-row:not(:has([data-af-exercise])) [data-af-week]{width:100%}
+}
+@media screen and (max-width:360px){
+  html[data-atelier-page] .af-frame .af-row:has([data-af-exercise]){grid-template-columns:minmax(0,1fr)}
+}
+@media screen and (forced-colors:active){
+  html[data-atelier-page] .af-frame select{appearance:auto;background-image:none}
+  html[data-atelier-page] .af-frame .af-mark{color:CanvasText}
+  .af-frame [aria-pressed=true],.af-frame [aria-current=page],.af-roadmap .af-step-list .af-next{outline:2px solid Highlight}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+  html:not(.af-reduced-motion) .af-frame :is(select,.af-control),html:not(.af-reduced-motion) .af-roadmap .af-step-list a{transition:background-color .15s,border-color .15s,color .15s}
+}

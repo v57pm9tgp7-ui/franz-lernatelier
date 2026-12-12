@@ -101,7 +101,7 @@
     qs('#progressValue').textContent=`${progress.pct}%`;
     qs('#progressBar').style.width=`${progress.pct}%`;
 
-    let label='Noch nicht begonnen.';
+    let label='0 von '+progress.total+' Aufgaben abgeschlossen.';
     let action='Woche öffnen';
     let state='Noch nicht begonnen';
     let stateClass='';
@@ -128,7 +128,7 @@
     qs('#nextStepDescription').textContent=progress.finished?'Sie können eine Aufgabe wiederholen oder kurz trainieren.':next.description;
     qs('#nextStepTime').textContent=next.time;
     qs('#nextStepForm').textContent=next.form;
-    qs('[data-open-next]').dataset.mission=String(next.id);
+    if(nextLink)nextLink.dataset.mission=String(next.id);
     renderRoute(progress);
   }
 
@@ -138,7 +138,7 @@
     holder.innerHTML=current.missionList.map(mission=>{
       const done=!!moduleState.missionDone?.[mission.id];
       const isNext=mission.id===progress.nextId;
-      return `<button type="button" class="home-exercise${done?' is-done':''}${isNext?' is-next':''}" data-open-next data-mission="${mission.id}" aria-label="Übung ${mission.id}: ${esc(mission.title)}${done?', abgeschlossen':''}"><span class="exercise-index" aria-hidden="true">${done?'✓':String(mission.id).padStart(2,'0')}</span><span class="exercise-name">${esc(mission.title)}</span><span aria-hidden="true">→</span></button>`;
+      return `<button type="button" class="home-exercise${done?' is-done':''}${isNext?' is-next':''}" data-open-next data-mission="${mission.id}" aria-label="Übung ${mission.id}: ${esc(mission.title)}${done?', abgeschlossen':''}"><span class="exercise-index" aria-hidden="true">${done?'✓':String(mission.id).padStart(2,'0')}</span><span class="exercise-name">${esc(mission.title)}</span><span class="route-end" aria-hidden="true"></span></button>`;
     }).join('');
   }
 
@@ -171,7 +171,7 @@
     const items=current.training.slice(0,3);
     qs('#quickTrainingGrid').innerHTML=items.map(item=>{
       const colors=trainingColors[item.color]||trainingColors.sky;
-      return `<button class="quick-card" type="button" data-start-training="${esc(item.id)}" style="--card-color:${colors.color};--card-soft:${colors.soft}"><span class="quick-icon"><svg><use href="#${iconMap[item.icon]||'i-training'}"></use></svg></span><span><strong>${esc(item.title)}</strong><small>${esc(item.time)} · ${esc(item.subtitle)}</small></span><span>→</span></button>`;
+      return `<button class="quick-card" type="button" data-start-training="${esc(item.id)}" style="--card-color:${colors.color};--card-soft:${colors.soft}"><span class="quick-icon"><svg><use href="#${iconMap[item.icon]||'i-training'}"></use></svg></span><span><strong>${esc(item.title)}</strong><small>${esc(item.time)} · ${esc(item.subtitle)}</small></span><span class="route-end" aria-hidden="true"></span></button>`;
     }).join('');
   }
 
@@ -190,7 +190,7 @@
     if(!holder||!current)return;
     holder.innerHTML=current.training.map(item=>{
       const colors=trainingColors[item.color]||trainingColors.sky;
-      return `<article class="training-card" style="--card-color:${colors.color};--card-soft:${colors.soft}"><span class="training-card-time">${esc(item.time)}</span><span class="training-card-icon"><svg><use href="#${iconMap[item.icon]||'i-training'}"></use></svg></span><small>${esc(item.subtitle)}</small><h2>${esc(item.title)}</h2><p>${esc(item.description)}</p><button type="button" data-start-training="${esc(item.id)}">Öffnen <svg><use href="#i-arrow"></use></svg></button></article>`;
+      return `<article class="training-card" style="--card-color:${colors.color};--card-soft:${colors.soft}"><span class="training-card-time">${esc(item.time)}</span><span class="training-card-icon"><svg><use href="#${iconMap[item.icon]||'i-training'}"></use></svg></span><small>${esc(item.subtitle)}</small><h2>${esc(item.title)}</h2><p>${esc(item.description)}</p><button type="button" data-start-training="${esc(item.id)}">Öffnen</button></article>`;
     }).join('');
     const progress=progressData();
     let id=progress.done>=2?'reaction':'cards';
@@ -232,7 +232,7 @@
     });
     qsa('[data-view-target]').forEach(button=>{const on=button.dataset.viewTarget===view;button.classList.toggle('is-active',on);if(on)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');});
     if(updateHash&&location.hash!==`#${view}`)history.pushState(null,'',`#${view}`);
-    window.scrollTo({top:0,behavior:settings.motion?'auto':'smooth'});
+    window.scrollTo({top:0,behavior:(settings.motion||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)?'auto':'smooth'});
     qs('#mainContent')?.focus({preventScroll:true});
   }
 

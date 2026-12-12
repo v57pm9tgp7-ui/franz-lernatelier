@@ -51,6 +51,14 @@ test('Every public page loads the final readability layer last',()=>{
   const entries=['index.html','module/woche-36/index.html','module/woche-37/index.html','Designvorschau.html'];
   for(const entry of entries){
     const html=fs.readFileSync(path.join(root,entry),'utf8');
+    if(entry==='index.html'){
+      const theme=html.lastIndexOf('assets/maison.css');
+      assert.ok(theme>=0 && html.lastIndexOf('assets/accueil.css')>theme);
+      const home=fs.readFileSync(path.join(root,'assets/accueil.css'),'utf8');
+      assert.match(home,/body\.view-large\s*\{[^}]*font-size:1\.32rem/);
+      assert.match(home,/prefers-reduced-motion/);
+      continue;
+    }
     const typography=html.lastIndexOf('ui-typography-v3.css?v=20260910-type31');
     assert.ok(typography>=0,`${entry}: verbindlicher Typografiestandard fehlt`);
     assert.ok(typography>html.lastIndexOf('practice-studio.css'),`${entry}: Typografiestandard muss zuletzt geladen werden`);

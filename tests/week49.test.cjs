@@ -39,6 +39,13 @@ test('The public catalogue opens week 50; week 49 keeps its six steps and paper 
     assert.equal(new URL(home.get('[data-open-current]').href).pathname,'/module/woche-50/');
     assert.equal(home.d.querySelectorAll('#heroRouteStations button').length,7);
     assert.ok(home.get('[data-open-module="woche-49-2026"]').href.includes('woche-49'));
+    const current = home.w.FRANZ_MODULES.find(m => m.status === 'current');
+    home.w.localStorage.setItem(current.storageKey, JSON.stringify({missionDone:{1:true,2:true}}));
+    home.w.dispatchEvent(new home.w.Event('pageshow'));
+    const next = home.get('.next-card [data-open-next]');
+    assert.equal(next.dataset.mission,'3');
+    assert.equal(next.hash,'#umsetzen');
+    assert.equal(home.get('#heroRouteStations [data-open-next]').dataset.mission,'1');
   } finally {home.close();}
   const p=await open();try{
     const catalog=p.w.FRANZ_MODULES;

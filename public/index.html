@@ -3,26 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#072f5f">
+<meta name="theme-color" content="#112954">
 <meta name="color-scheme" content="light">
 <meta name="description" content="Franz Lernatelier – aktuelle Wochenmodule, differenzierte Hilfen und Französischtraining.">
 <title>Franz Lernatelier</title>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="assets/app.css">
-<link rel="stylesheet" href="assets/atelier.css?v=20260909-ux14">
+<link rel="icon" href="assets/signet.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/body.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/maison.css">
+<link rel="stylesheet" href="assets/accueil.css">
 <script src="assets/atelier-navigation.js?v=20261012-42"></script>
-<link rel="stylesheet" href="assets/learning-upgrade.css?v=20260909-ux14">
-<link rel="stylesheet" href="assets/practice-studio.css?v=20260909-ux14">
-<link rel="stylesheet" href="assets/ui-typography-v3.css?v=20260910-type31-layout20261117">
-<style>
-.exam-prep-feature{background:linear-gradient(110deg,#eef8fb,#f4fbf8);border:2px solid #bedce5;border-radius:22px;padding:25px 30px;display:flex;justify-content:space-between;align-items:center;gap:26px;margin:5px 0 25px;box-shadow:0 9px 25px rgba(10,60,99,.05)}
-.exam-prep-info{min-width:0;max-width:720px}.exam-prep-label{color:#176e7b;letter-spacing:.09em;font-size:12px;font-weight:900}.exam-prep-feature h2{font-size:clamp(23px,2.4vw,31px);line-height:1.2;letter-spacing:-.02em;color:#0c3454;margin:8px 0}.exam-prep-feature p{color:#37566d;font-size:17px;line-height:1.5;margin:0 0 9px}.exam-prep-meta{color:#466779;font-weight:680;font-size:13px}.exam-prep-link{border-radius:13px;background:#13699c;color:#fff!important;display:inline-flex;align-items:center;justify-content:center;gap:10px;flex:none;text-decoration:none;font-weight:850;font-size:17px;padding:15px 20px;min-height:53px;text-align:center}.exam-prep-link:hover,.exam-prep-link:focus-visible{background:#0c456c;color:#fff}
-@media(max-width:840px){.exam-prep-feature{flex-direction:column;align-items:stretch;padding:19px}.exam-prep-link{width:100%}}
-</style>
 </head>
 <body>
 <a class="skip-link" href="#mainContent">Direkt zum Inhalt</a>
-<div class="tricolore" aria-hidden="true"><i></i><i></i><i></i></div>
+
 
 <svg class="svg-sprite" aria-hidden="true" focusable="false">
   <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 10.8 12 3.5l8.5 7.3v8.7a1 1 0 0 1-1 1H15v-6H9v6H4.5a1 1 0 0 1-1-1z"/><path d="M8.5 20.5v-6h7v6"/></symbol>
@@ -39,15 +35,17 @@
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7"/></symbol>
   <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
   <symbol id="i-users" viewBox="0 0 24 24"><path d="M8.5 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM15.5 10a3 3 0 1 0 0-6"/><path d="M2.8 20v-2.3a5.7 5.7 0 0 1 11.4 0V20M14.5 13.2a5 5 0 0 1 6.7 4.7V20"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+  <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4" y="4.5" width="16" height="12.5" rx="2"/><path d="M2 19.5h20"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 5c4-1.7 7-1.2 10 1 3-2.2 6-2.7 10-1v14a10 10 0 0 0-10 1 10 10 0 0 0-10-1V5Zm10 1v14"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M19.6 10c0 5-7.6 12-7.6 12S4.4 15 4.4 10a7.6 7.6 0 1 1 15.2 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+  <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4"/><path d="M4.5 20v-1a7.5 6 0 0 1 15 0v1"/></symbol>
 </svg>
 
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="#home" data-view-target="home" aria-label="Startseite Franz Lernatelier">
-      <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 48 48"><path d="M10 12.5A7.5 7.5 0 0 1 17.5 5h13A7.5 7.5 0 0 1 38 12.5v10A7.5 7.5 0 0 1 30.5 30H22l-9 8v-9.8a7.5 7.5 0 0 1-3-5.7z"/><path d="M17 15h14M17 21h9"/></svg>
-        <i></i>
-      </span>
+      <span class="brand-mark" aria-hidden="true"></span>
       <span class="brand-copy"><strong>Franz Lernatelier</strong><small>Französisch mit Herrn Marti</small></span>
     </a>
 
@@ -58,8 +56,8 @@
     </nav>
 
     <div class="header-actions">
-      <button class="account-chip" type="button" data-account-button data-change-account hidden><span class="account-dot"></span><span><strong data-learner-email>Nicht angemeldet</strong><small>Schul-E-Mail · wechseln</small></span></button>
-      <button class="level-shortcut" type="button" data-open-level><span data-current-level-label>Standard</span><small data-current-level-range>A2</small></button>
+      <button class="account-chip" type="button" data-account-button data-change-account hidden><svg aria-hidden="true"><use href="#i-person"/></svg><span><strong data-learner-email>Nicht angemeldet</strong><small>Schul-E-Mail · wechseln</small></span></button>
+      <button class="level-shortcut" title="Niveau wählen" type="button" data-open-level><span class="sr-only">Niveau wählen · </span><span data-current-level-label>Standard</span><small data-current-level-range>A2</small></button>
       <button class="round-button" type="button" data-open-settings aria-label="Ansicht anpassen" title="Ansicht anpassen">Aa</button>
       <button class="round-button" type="button" data-open-help aria-label="Hilfe öffnen" title="Hilfe"><svg><use href="#i-help"></use></svg></button>
     </div>
@@ -68,61 +66,70 @@
 
 <main class="site-main" id="mainContent" tabindex="-1">
   <section class="app-view is-active" data-view="home" aria-labelledby="homeTitle">
-    <header class="plain-heading">
-      <div><span class="eyebrow">Französisch · Woche <span id="headingWeek">50</span></span><h1 id="homeTitle">Diese Woche</h1><p id="homeLead">Heute wird aus Ihrem Entwurf ein ganzer Beitrag. Abgabe ist am Montagabend, 14. Dezember 2026.</p></div>
-      <div class="save-note"><span></span><p><strong>Automatisch gespeichert</strong><small>auf diesem Gerät</small></p></div>
-    </header>
-
-
-    <section class="exam-prep-feature" aria-labelledby="nachtest-home">
-      <div class="exam-prep-info">
-        <span class="exam-prep-label">VORBEREITUNG AUF DEN NACHTEST</span>
-        <h2 id="nachtest-home">Zahlen und Uhrzeiten</h2>
-        <p>Finden Sie mit dem Diagnosetest heraus, wo Sie stehen. Üben Sie die empfohlenen Aufgaben und prüfen Sie sich anschliessend mit einem Probetest.</p>
-      </div>
-      <a class="exam-prep-link" href="/pruefungsvorbereitung/zahlen-uhrzeiten/">Lernumgebung öffnen <span aria-hidden="true">→</span></a>
-    </section>
-
+    <h1 class="sr-only" id="homeTitle">Französisch · Woche <span id="headingWeek">50</span></h1>
     <article class="week-hero" aria-labelledby="moduleTitle">
-      <section class="week-hero-copy">
-        <div class="hero-meta"><span class="week-badge">Woche <b id="currentWeekNumber">50</b></span><span class="state-badge" id="moduleState"><i></i> Noch nicht begonnen</span></div>
-        <p class="module-kicker" id="moduleSchoolYear">Schuljahr 2026/27</p>
-        <h2 id="moduleTitle">Ça, c’est nous !</h2>
+      <div class="week-hero-copy">
+        <div class="hero-meta">
+          <span class="week-badge"><svg aria-hidden="true"><use href="#i-weeks"/></svg>Woche <b id="currentWeekNumber">50</b></span>
+          <span class="state-badge" id="moduleState"><i></i>Noch nicht begonnen</span>
+        </div>
+        <h2 id="moduleTitle" lang="fr">Ça, c’est nous !</h2>
         <p class="module-subtitle" id="moduleSubtitle">Den französischen Beitrag fertigstellen</p>
+        <p id="homeLead">Heute wird aus Ihrem Entwurf ein ganzer Beitrag. Abgabe ist am Montagabend, 14. Dezember 2026.</p>
         <div class="hero-actions">
-          <a class="primary-action" href="module/woche-50/" data-open-current><span id="primaryActionLabel">Woche 50 öffnen</span><svg><use href="#i-arrow"></use></svg></a>
+          <a class="primary-action" href="module/woche-50/" data-open-current><svg aria-hidden="true"><use href="#i-book"></use></svg><span id="primaryActionLabel">Woche 50 öffnen</span></a>
           <button class="secondary-action" type="button" data-view-target="training"><svg><use href="#i-play"></use></svg> 5 Minuten trainieren</button>
         </div>
-        <p class="module-description" id="currentDescription">Stellen Sie Ihren Beitrag fertig, proben Sie beide Rollen und geben Sie die Endfassung im Franzteam unter «Abgabe Franzprojekt» ab.</p>
-        <div class="module-facts" id="currentFacts"></div>
+      </div>
+      <div class="montmartre" aria-hidden="true">
+        <span class="place" lang="fr"><svg><use href="#i-pin"/></svg>Montmartre, Paris</span>
+      </div>
+    </article>
+
+    <div class="week-body">
+      <section class="week-hero-visual" aria-label="Übungen dieser Woche">
+        <div class="week-index-heading"><h2>Ihre Übungen</h2><img class="week-hero-logo" src="module/woche-44/assets/BFF.png" alt="BFF Bern" width="80" height="80"></div>
         <div class="progress-block">
           <div class="progress-head"><span id="progressLabel">Ihr Lernweg ist bereit.</span><strong id="progressValue">0%</strong></div>
           <div class="progress-track"><span id="progressBar"></span></div>
         </div>
-      </section>
-
-      <section class="week-hero-visual" aria-label="Übungen dieser Woche">
-        <div class="week-index-heading"><div><h3>Ihre Übungen</h3><p>Jede Übung ist direkt wählbar.</p></div><img class="week-hero-logo" src="module/woche-44/assets/BFF.png" alt="BFF Bern" width="80" height="80"></div>
         <div class="route-line" id="heroRouteStations"></div><span id="routeProgressText" class="sr-only"></span>
       </section>
-    </article>
-
-    <section class="start-row" aria-label="Direkteinstiege">
-      <article class="next-card">
-        <span class="small-label">Hier weiterarbeiten</span>
-        <div class="next-main"><span class="next-number" id="nextStepCount">01</span><div><h2 id="nextStepTitle">Arbeit zu zweit aufteilen</h2><p id="nextStepDescription">Öffnen Sie Ihren bisherigen Plan und vereinbaren Sie für beide eine erste Aufgabe.</p></div></div>
-        <div class="next-meta"><span><svg><use href="#i-clock"></use></svg><b id="nextStepTime">Min. 0–5</b></span><span><svg><use href="#i-users"></use></svg><b id="nextStepForm">Im Team</b></span></div>
-        <a href="module/woche-50/#einstieg" data-open-next data-mission="1">Aufgabe öffnen <svg><use href="#i-arrow"></use></svg></a>
-      </article>
-
+      <div class="start-row">
+        <section class="exam-prep-feature" aria-labelledby="nachtest-home">
+          <img src="assets/reveil.svg" class="reveil" alt="" width="84" height="81">
+          <div class="exam-prep-info">
+            <span class="exam-prep-label">Nachtest</span>
+            <h2 id="nachtest-home">Zahlen und Uhrzeiten</h2>
+            <p>Prüfen Sie Ihren Stand im Diagnosetest, üben Sie gezielt und lösen Sie einen Probetest.</p>
+          </div>
+          <a class="exam-prep-link" href="/pruefungsvorbereitung/zahlen-uhrzeiten/">Lernumgebung öffnen</a>
+        </section>
+        <article class="next-card">
+          <span class="small-label">Hier weiterarbeiten</span>
+          <div class="next-main"><span class="next-number" id="nextStepCount">01</span><div><h2 id="nextStepTitle">Arbeit zu zweit aufteilen</h2><p id="nextStepDescription">Öffnen Sie Ihren bisherigen Plan und vereinbaren Sie für beide eine erste Aufgabe.</p></div></div>
+          <div class="next-meta"><span><svg><use href="#i-clock"></use></svg><b id="nextStepTime">Min. 0–5</b></span><span><svg><use href="#i-users"></use></svg><b id="nextStepForm">Im Team</b></span></div>
+          <a href="module/woche-50/#einstieg" data-open-next data-mission="1">Aufgabe öffnen</a>
+        </article>
+      </div>
+    </div>
+    <div class="week-foot">
+      <p class="module-kicker" id="moduleSchoolYear">Schuljahr 2026/27</p>
+      <div class="save-note" role="status"><span></span><p><strong>Automatisch gespeichert</strong><small>auf diesem Gerät</small></p></div>
+    </div>
+    <section class="week-details" aria-label="Wochenauftrag und Unterstützung">
+      <div class="brief">
+        <span class="small-label">Ihr Wochenauftrag</span>
+        <p class="module-description" id="currentDescription">Stellen Sie Ihren Beitrag fertig, proben Sie beide Rollen und geben Sie die Endfassung im Franzteam unter «Abgabe Franzprojekt» ab.</p>
+        <div class="module-facts" id="currentFacts"></div>
+      </div>
       <article class="teacher-note">
         <span class="small-label">Vor dem Start</span>
         <h2>Wie viel Hilfe passt zu Ihnen?</h2>
-        <p>Öffnen Sie eine beliebige Übung. Ihr Niveau können Sie hier und innerhalb jeder Übung ändern.</p>
-        <button type="button" data-open-level>Niveau wählen <svg><use href="#i-arrow"></use></svg></button>
+        <p>Wählen Sie, wie viel Unterstützung Sie beim Üben möchten. Sie können das Niveau jederzeit ändern.</p>
+        <button type="button" data-open-level>Niveau wählen</button>
       </article>
     </section>
-
     <details class="atelier-disclosure"><summary>Niveau und Unterstützung <span>· mit Beispiel</span></summary>
     <section class="level-section" aria-labelledby="levelTitle">
       <header class="section-heading">
@@ -148,45 +155,46 @@
     </details>
 
     <section class="quick-section" aria-labelledby="quickTitle">
-      <header class="section-heading compact"><div><span class="eyebrow">Kurztraining</span><h2 id="quickTitle">Direkt üben</h2><p>Eine kurze Runde reicht, wenn Sie nur wenige Minuten Zeit haben.</p></div><button class="text-link" type="button" data-view-target="training">Alle Trainingsformen <svg><use href="#i-arrow"></use></svg></button></header>
+      <header class="section-heading compact"><div><span class="eyebrow">Kurztraining</span><h2 id="quickTitle">Direkt üben</h2><p>Eine kurze Runde reicht, wenn Sie nur wenige Minuten Zeit haben.</p></div><button class="text-link" type="button" data-view-target="training">Alle Trainingsformen</button></header>
       <div class="quick-grid" id="quickTrainingGrid"></div>
     </section>
   </section>
 
   <section class="app-view" data-view="weeks" aria-labelledby="weeksTitle" hidden>
-    <header class="plain-heading"><div><span class="eyebrow">Übersicht</span><h1 id="weeksTitle">Ihre Wochen</h1><p>Öffnen Sie die aktuelle Einheit oder wiederholen Sie eine frühere Woche.</p></div></header>
+    <header class="plain-heading"><div><span class="eyebrow" lang="fr">Les semaines</span><h1 id="weeksTitle">Ihre Wochen</h1><p>Öffnen Sie die aktuelle Einheit oder wiederholen Sie eine frühere Woche.</p></div></header>
     <!-- exam-prep weeks -->
     <section class="exam-prep-feature" aria-label="Projektabschluss in Woche 50">
       <div class="exam-prep-info">
-        <span class="exam-prep-label">WOCHE 50 · PROJEKTABSCHLUSS</span>
+        <span class="exam-prep-label">Woche 50 · Projektabschluss</span>
         <h2>Vom Entwurf zur Endfassung</h2>
         <p>Proben Sie gemeinsam, holen Sie eine Rückmeldung von Herrn Marti und geben Sie die Endfassung in der Teamsaufgabe «Abgabe Franzprojekt» ab.</p>
         <span class="exam-prep-meta">90 Minuten · Abgabe am Montagabend, 14. Dezember 2026</span>
       </div>
-      <a class="exam-prep-link" href="module/woche-50/">Woche 50 öffnen <span aria-hidden="true">→</span></a>
+      <a class="exam-prep-link" href="module/woche-50/">Woche 50 öffnen</a>
     </section>
 
     <div class="weeks-list" id="weeksList"></div>
   </section>
 
   <section class="app-view" data-view="training" aria-labelledby="trainingTitle" hidden>
-    <header class="plain-heading"><div><span class="eyebrow">Training · Woche <span id="trainingWeek">50</span></span><h1 id="trainingTitle">Was möchten Sie üben?</h1><p>Wählen Sie eine kurze Übung zur aktuellen Woche.</p></div></header>
+    <header class="plain-heading"><div><span class="eyebrow">Entraînement · Woche <span id="trainingWeek">50</span></span><h1 id="trainingTitle">Was möchten Sie üben?</h1><p>Wählen Sie eine kurze Übung zur aktuellen Woche.</p></div></header>
     <section class="exam-prep-feature" aria-labelledby="nachtest-training">
+      <img src="assets/reveil.svg" class="reveil" alt="" width="84" height="81">
       <div class="exam-prep-info">
-        <span class="exam-prep-label">VORBEREITUNG AUF DEN NACHTEST</span>
+        <span class="exam-prep-label">Vorbereitung auf den Nachtest</span>
         <h2 id="nachtest-training">Zahlen und Uhrzeiten</h2>
         <p>Hören Sie Zahlen und Uhrzeiten, entziffern Sie die Zeiger einer Uhr und schreiben Sie Ihre Antworten auf Französisch. Die Diagnose zeigt Ihnen, womit Sie beginnen können.</p>
       </div>
-      <a class="exam-prep-link" href="/pruefungsvorbereitung/zahlen-uhrzeiten/">Lernumgebung öffnen <span aria-hidden="true">→</span></a>
+      <a class="exam-prep-link" href="/pruefungsvorbereitung/zahlen-uhrzeiten/">Lernumgebung öffnen</a>
     </section>
 
-    <section class="recommended-training"><div><span class="small-label">Vorschlag</span><h2 id="trainingRecommendation">Wortschatzkarten</h2><p id="trainingRecommendationText">Wörter ansehen, Bedeutung erinnern und laut nachsprechen.</p></div><button class="primary-action" type="button" data-start-recommended>Training öffnen <svg><use href="#i-arrow"></use></svg></button></section>
+    <section class="recommended-training"><div><span class="small-label">Vorschlag</span><h2 id="trainingRecommendation">Wortschatzkarten</h2><p id="trainingRecommendationText">Wörter ansehen, Bedeutung erinnern und laut nachsprechen.</p></div><button class="primary-action" type="button" data-start-recommended>Training öffnen</button></section>
     <div class="training-grid" id="trainingGrid"></div>
   </section>
 </main>
 
 <nav class="mobile-nav" aria-label="Navigation auf kleinen Bildschirmen">
-  <button class="is-active" type="button" data-view-target="home"><svg><use href="#i-home"></use></svg><span>Woche</span></button>
+  <button class="is-active" type="button" data-view-target="home"><svg><use href="#i-home"></use></svg><span>Aktuell</span></button>
   <button type="button" data-view-target="weeks"><svg><use href="#i-weeks"></use></svg><span>Wochen</span></button>
   <button type="button" data-view-target="training"><svg><use href="#i-training"></use></svg><span>Trainieren</span></button>
   <button type="button" data-open-help><svg><use href="#i-help"></use></svg><span>Hilfe</span></button>
@@ -195,21 +203,30 @@
 
 <div class="login-gate" id="loginGate" hidden>
   <section class="login-card" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
-    <div class="login-tricolore"><i></i><i></i><i></i></div>
-    <div class="login-brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M10 12.5A7.5 7.5 0 0 1 17.5 5h13A7.5 7.5 0 0 1 38 12.5v10A7.5 7.5 0 0 1 30.5 30H22l-9 8v-9.8a7.5 7.5 0 0 1-3-5.7z"/><path d="M17 15h14M17 21h9"/></svg><i></i></span><span><strong>Franz Lernatelier</strong><small>Französisch mit Herrn Marti</small></span></div>
-    <div class="login-copy">
-      <span class="eyebrow">Arbeitsstand speichern</span>
-      <h2 id="loginTitle">Ihre Schul-E-Mail-Adresse</h2>
-      <p>Damit Sie später auf diesem oder einem anderen Gerät weiterarbeiten können, speichern wir Ihren Lernstand unter Ihrer BFF-Schul-E-Mail-Adresse.</p>
+    <div class="login-picture" aria-hidden="true">
+      <span class="place" lang="fr"><svg><use href="#i-pin"/></svg>Quais de Seine, Paris</span>
     </div>
-    <form id="loginForm" class="login-form">
-      <label for="schoolEmail">Schul-E-Mail-Adresse</label>
-      <input id="schoolEmail" name="email" type="email" inputmode="email" autocomplete="email" spellcheck="false" placeholder="vorname.nachname@stud.bffbern.ch" required>
-      <p class="login-error" id="loginError" hidden></p>
-      <button type="submit">Weiter</button>
-    </form>
-    <div class="login-note"><strong>Kein Passwort nötig.</strong><span>Die E-Mail-Adresse dient im Moment nur dazu, Ihren Arbeitsstand wiederzufinden. Verwenden Sie Ihre eigene Schuladresse.</span></div>
-    <button class="login-local" type="button" data-continue-local>Im Notfall nur auf diesem Gerät weiterarbeiten</button>
+    <div class="login-panel">
+      <div class="login-body">
+        <div class="login-brand"><span class="brand-mark" aria-hidden="true"></span><span class="brand-copy"><strong>Franz Lernatelier</strong><small>Französisch mit Herrn Marti</small></span></div>
+        <div class="login-copy">
+          <h2 id="loginTitle" lang="fr">Bonjour<span> !</span></h2>
+          <p>Geben Sie Ihre BFF-Schul-E-Mail-Adresse ein. So können Sie auf jedem Gerät dort weiterlernen, wo Sie aufgehört haben.</p>
+        </div>
+        <form id="loginForm" class="login-form">
+          <label for="schoolEmail">Schul-E-Mail-Adresse</label>
+          <div class="email-field">
+            <svg aria-hidden="true"><use href="#i-mail"/></svg>
+            <input id="schoolEmail" name="email" type="email" inputmode="email" autocomplete="email" spellcheck="false" placeholder="name@stud.bffbern.ch" required aria-describedby="loginError">
+          </div>
+          <p class="login-error" id="loginError" role="alert" hidden></p>
+          <button type="submit">Weiter</button>
+        </form>
+        <div class="login-note">Kein Passwort nötig. Verwenden Sie Ihre eigene Schuladresse.</div>
+        <div class="login-or">oder</div>
+        <button class="login-local" type="button" data-continue-local><svg aria-hidden="true"><use href="#i-laptop"/></svg>Nur auf diesem Gerät üben</button>
+      </div>
+    </div>
   </section>
 </div>
 
@@ -221,7 +238,7 @@
 </aside>
 <aside class="drawer" id="helpDrawer" aria-hidden="true" aria-labelledby="helpDrawerTitle">
   <header><div><span class="eyebrow">Hilfe</span><h2 id="helpDrawerTitle">So funktioniert das Lernatelier</h2></div><button type="button" data-close-drawers aria-label="Fenster schliessen">×</button></header>
-  <div class="help-steps"><div><b>1</b><p><strong>Mit Schul-E-Mail starten</strong><span>Ihre Adresse verbindet Ihren Arbeitsstand mit Ihnen. Ein Passwort ist im Moment nicht nötig.</span></p></div><div><b>2</b><p><strong>Niveau wählen</strong><span>Soutien, Standard, Défi oder Expert verändert Hilfen und Anforderungen.</span></p></div><div><b>3</b><p><strong>Weiterarbeiten</strong><span>Ihr Stand wird lokal gespeichert und zusätzlich online gesichert.</span></p></div></div>
+  <div class="help-steps"><div><b>1</b><p><strong>Mit Schul-E-Mail starten</strong><span>Ihre Adresse verbindet Ihren Arbeitsstand mit Ihnen. Ein Passwort ist im Moment nicht nötig.</span></p></div><div><b>2</b><p><strong>Niveau wählen</strong><span>Sie können die Unterstützung an Ihre Bedürfnisse anpassen.</span></p></div><div><b>3</b><p><strong>Weiterarbeiten</strong><span>Ihr Stand wird auf diesem Gerät gespeichert. Mit Ihrer Schul-E-Mail wird er auch online gesichert.</span></p></div></div>
   <div class="help-note"><strong>Gerätewechsel</strong><p>Geben Sie auf einem anderen Gerät dieselbe Schul-E-Mail-Adresse ein. Der gespeicherte Arbeitsstand wird wieder geladen.</p></div>
   <button class="drawer-account-change" type="button" data-change-account>Schul-E-Mail-Adresse wechseln</button>
 </aside>
@@ -235,7 +252,7 @@
 <script src="data/modules.js?v=20261209-teams"></script>
 <script src="assets/week-routes.js"></script>
 <script src="assets/cloud-account.js"></script>
-<script src="assets/app.js?v=20261117-47"></script>
+<script src="assets/app.js?v=20261212"></script>
 <script src="assets/atelier-accessibility.js?v=20260909-ux14"></script>
 </body>
 </html>
