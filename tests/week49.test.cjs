@@ -46,6 +46,26 @@ test('The public catalogue opens week 50; week 49 keeps its six steps and paper 
     assert.equal(next.dataset.mission,'3');
     assert.equal(next.hash,'#umsetzen');
     assert.equal(home.get('#heroRouteStations [data-open-next]').dataset.mission,'1');
+    const q=home.get('#weekQuery'), filter=home.get('#weekFilter');
+    const visible=()=>Array.from(home.d.querySelectorAll('#weeksList .week-list-card:not([hidden])'),card=>Number(card.dataset.week));
+    const search=text=>{q.value=text;q.dispatchEvent(new home.w.Event('input'));return visible();};
+    assert.equal(visible().length,home.w.FRANZ_MODULES.length);
+    assert.equal(home.get('.week-overview-link').hidden,false);
+    assert.equal(home.get('.is-current [data-open-module]').hash,'#umsetzen');
+    assert.deepEqual(search('KW 47'),[47]);
+    assert.deepEqual(search('ca cest nous'),[50,49,48]);
+    assert.deepEqual(search('inexistant'),[]);
+    assert.equal(home.get('.no-weeks').hidden,false);
+    home.click('#resetWeeks');
+    filter.value='started';filter.dispatchEvent(new home.w.Event('change'));
+    assert.deepEqual(visible(),[50]);
+    const previous=home.w.FRANZ_MODULES.find(m=>m.week===49);
+    home.w.localStorage.setItem(previous.storageKey,JSON.stringify({missionDone:{1:true}}));
+    home.w.dispatchEvent(new home.w.StorageEvent('storage',{key:previous.storageKey}));
+    assert.deepEqual(visible(),[50,49]);
+    assert.deepEqual(search('W49'),[49]);
+    home.click('#resetWeeks');
+    assert.equal(visible().length,home.w.FRANZ_MODULES.length);
   } finally {home.close();}
   const p=await open();try{
     const catalog=p.w.FRANZ_MODULES;

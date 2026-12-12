@@ -25,7 +25,7 @@
   .teacher-brand strong{letter-spacing:-.04em;font-size:1.23rem}
   .teacher-brand small{color:var(--fa-muted);font-weight:400}
   .teacher-hero{border-radius:1.25rem;background:var(--fa-ink)}
-  .teacher-hero h1{font:700 clamp(2rem,3.4vw,3rem)/1.12 var(--fa-display);letter-spacing:-.04em}
+  .teacher-hero h1{font:800 clamp(2rem,3.4vw,3rem)/1.15 var(--fa-display);letter-spacing:-.04em}
   .teacher-hero .eyebrow{color:#d7e5ff;font-size:.875rem}
   .teacher-topbar{flex-wrap:wrap}
   .teacher-topbar .control-head-right{flex-wrap:wrap;gap:.65rem}

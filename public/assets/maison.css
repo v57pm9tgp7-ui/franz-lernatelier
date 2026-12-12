@@ -2,14 +2,14 @@
    Die Schriften und ihre OFL-Lizenzen liegen im Ordner fonts. */
 @font-face{font-family:'DM Sans';src:url("fonts/body.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:'DM Sans';src:url("fonts/bold.woff2") format("woff2");font-weight:700;font-display:swap}
-@font-face{font-family:Fraunces;src:url("fonts/display.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Manrope;src:url("fonts/manrope.woff2") format("woff2");font-weight:200 800;font-display:swap}
 :root{
   --fa-text:"DM Sans","Segoe UI",Aptos,sans-serif;
-  --fa-display:Fraunces,Georgia,serif;
-  --fa-ink:#112954; --fa-muted:#4b5c76; --fa-blue:#194bc6; --fa-soft:#edf3ff;
-  --fa-line:#d9e1ed; --fa-ground:#f5f7fc; --fa-red:#bd3431; --fa-coral:#ef493d;
+  --fa-display:Manrope,var(--fa-text);
+  --fa-ink:#0f2548; --fa-muted:#495c76; --fa-blue:#174ecd; --fa-soft:#ebf2ff;
+  --fa-line:#dae3ef; --fa-ground:#f4f7fb; --fa-red:#bd3431; --fa-coral:#ef493d;
   --fa-green:#10664f; --fa-mint:#e6f6ef; --fa-dark:#11369b;
-  --fa-shadow:0 3px 5px #0f265204,0 10px 26px #162c5a08;
+  --fa-shadow:0 2px 4px #132c5605,0 9px 26px #132c5608;
   --fa-chevron:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='none' stroke='%23112954' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M5 8l5 5 5-5'/%3E%3C/svg%3E");
 }
 html.af-contrast,body.view-contrast{

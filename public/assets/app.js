@@ -138,7 +138,7 @@
     holder.innerHTML=current.missionList.map(mission=>{
       const done=!!moduleState.missionDone?.[mission.id];
       const isNext=mission.id===progress.nextId;
-      return `<button type="button" class="home-exercise${done?' is-done':''}${isNext?' is-next':''}" data-open-next data-mission="${mission.id}" aria-label="Übung ${mission.id}: ${esc(mission.title)}${done?', abgeschlossen':''}"><span class="exercise-index" aria-hidden="true">${done?'✓':String(mission.id).padStart(2,'0')}</span><span class="exercise-name">${esc(mission.title)}</span><span class="route-end" aria-hidden="true"></span></button>`;
+      return `<button type="button" class="home-exercise${done?' is-done':''}${isNext?' is-next':''}" data-open-next data-mission="${mission.id}" aria-label="Übung ${mission.id}: ${esc(mission.title)}${done?', abgeschlossen':''}"><span class="exercise-index" aria-hidden="true">${done?'✓':String(mission.id).padStart(2,'0')}</span><span class="exercise-name">${esc(mission.title)}</span><span class="exercise-time">${esc(mission.time||"")}</span><span class="route-end" aria-hidden="true"></span></button>`;
     }).join('');
   }
 
@@ -175,14 +175,106 @@
     }).join('');
   }
 
+  // Accented and unaccented spellings should find the same French lesson.
+  const searchable = text => String(text).normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+    .toLowerCase().replace(/œ/g,'oe').replace(/[’'`]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+  const weekIndex = new Map(modules.map(m => [m.id, searchable([
+    m.title,m.subtitle,m.description,m.homeLead,...(m.tags||[]),...(m.facts||[]),
+    ...(m.missionList||[]).map(s=>s.title),...(m.training||[]).map(t=>t.title)
+  ].join(' '))]));
+  const icon = id => `<svg aria-hidden="true"><use href="#i-${id}"/></svg>`;
+
+  function filterWeeks(){
+    const query=qs('#weekQuery').value.trim();
+    const status=qs('#weekFilter').value;
+    const words=searchable(query).replace(/^(?:kw|woche|kalenderwoche|w) *(\d{1,2})\b/,'$1').split(' ');
+    const number=/^\d{1,2}$/.test(words[0])?Number(words.shift()):null;
+    const filtering=Boolean(query)||status!=='all';
+    let matched=0, earlier=0;
+    qsa('#weeksList .week-list-card').forEach(card=>{
+      const searchText=weekIndex.get(card.dataset.weekId)||'';
+      card.hidden=(status!=='all'&&status!==card.dataset.progress)
+        ||(number!==null&&Number(card.dataset.week)!==number)
+        ||!words.every(word=>searchText.includes(word));
+      if(card.hidden)return;
+      matched++;
+      if(!card.classList.contains('is-current'))earlier++;
+    });
+    qs('.week-result').hidden=!filtering;
+    qs('#clearSearch').hidden=!qs('#weekQuery').value;
+    qs('#weekCount').textContent=matched===1?'1 Woche gefunden':matched+' Wochen gefunden';
+    qs('.no-weeks').hidden=matched>0;
+    qs('#pastWeeksTitle').hidden=filtering||!earlier;
+  }
+
+  function weekProgress(progress, featured){
+    const label=progress.finished?'Abgeschlossen':
+      (featured||progress.started?`${progress.done} von ${progress.total} Aufgaben`:'Noch nicht begonnen');
+    return `<div class="week-list-progress">
+      <div><span>${label}</span><strong>${progress.pct}%</strong></div>
+      <div class="progress-track"><span style="width:${progress.pct}%"></span></div>
+    </div>`;
+  }
+
+  function weekActions(m,progress,featured){
+    const text=progress.finished?'Nochmals öffnen':progress.started?'Weiterarbeiten':featured?'Woche öffnen':'Öffnen';
+    return `<div class="week-list-actions">
+      <a href="${esc(entryHref(m,progress))}" data-open-module="${esc(m.id)}" aria-describedby="num-${m.week}">${text}${icon('arrow')}</a>
+      <button type="button" data-start-training="overview" data-training-module="${esc(m.id)}" aria-describedby="num-${m.week}">${icon('play')}Trainieren</button>
+    </div>`;
+  }
+
+  function weekCard(m){
+    const p=progressData(m,readModuleState(m));
+    const state=p.finished?'done':p.started?'started':'new';
+    const attrs=`data-week-id="${esc(m.id)}" data-week="${m.week}" data-progress="${state}" aria-labelledby="num-${m.week} archive-${m.week}"`;
+    if(m.id===current.id){
+      // The dated project reminder belongs only to the December 2026 hand-in.
+      const deadline=m.id==='woche-50-2026'?`<span>${icon('weeks')}Abgabe in Teams am Montagabend, 14. Dezember 2026</span>`:'';
+      return `<article class="week-list-card is-current" ${attrs}>
+        <div class="week-list-copy">
+          <div class="feature-caption"><span id="num-${m.week}" class="week-list-number">Woche ${m.week}</span><span>Aktuell</span></div>
+          <h2 id="archive-${m.week}" lang="fr">${esc(m.title)}</h2>
+          <p class="feature-subtitle">${esc(m.subtitle)}</p>
+          <div class="week-info"><span>${icon('clock')}${esc(m.duration)}</span>${deadline}</div>
+          ${weekActions(m,p,true)}
+        </div>
+        <div class="seine-view">${weekProgress(p,true)}</div>
+      </article>`;
+    }
+    return `<article class="week-list-card past-week" ${attrs}>
+      <div id="num-${m.week}" class="week-list-number"><span>Woche</span> ${m.week}</div>
+      <div class="week-list-copy">
+        <h2 id="archive-${m.week}" lang="fr">${esc(m.title)}</h2>
+        <h3>${esc(m.subtitle)}</h3>
+      </div>
+      <details class="week-description">
+        <summary aria-label="Details zu Woche ${m.week}">Details${icon('down')}</summary>
+        <div class="week-list-copy"><p>${esc(m.description)}</p></div>
+      </details>
+      <div class="week-bottom">${weekProgress(p,false)}${weekActions(m,p,false)}</div>
+    </article>`;
+  }
+
   function renderWeeks(){
     const holder=qs('#weeksList');
-    if(!holder)return;
-    holder.innerHTML=modules.slice().sort((a,b)=>b.week-a.week).map(module=>{
-      const state=readModuleState(module);
-      const progress=progressData(module,state);
-      return `<article class="week-list-card"><div class="week-list-number">${module.week}</div><div class="week-list-copy"><span class="small-label">${module.status==='current'?'Aktuelle Woche':'Frühere Woche'} · ${esc(module.schoolYear)}</span><h2>${esc(module.title)}</h2><h3>${esc(module.subtitle)}</h3><p>${esc(module.description)}</p></div><div class="week-list-progress"><div><span>${progress.started?`${progress.done} von ${progress.total} Aufgaben`:'Noch nicht begonnen'}</span><strong>${progress.pct}%</strong></div><div class="progress-track"><span style="width:${progress.pct}%"></span></div></div><div class="week-list-actions"><a href="${esc(entryHref(module,progress))}" data-open-module="${esc(module.id)}">${progress.started?'Weiterarbeiten':'Öffnen'}</a><button type="button" data-start-training="overview" data-training-module="${esc(module.id)}">Trainieren</button></div></article>`;
-    }).join('');
+    if(!holder||!current)return;
+    const expanded=qsa('.week-description[open]',holder).map(el=>el.closest('article').dataset.weekId);
+    const overview=qs('.week-overview-link',holder);
+    const past=modules.filter(m=>m.id!==current.id).sort((a,b)=>b.week-a.week);
+    holder.innerHTML=weekCard(current)+
+      `<h2 class="archive-title" id="pastWeeksTitle">Frühere Wochen <span>${past.length}</span></h2>`+
+      past.map(weekCard).join('');
+    if(overview){
+      overview.href=current.href;
+      // Retain the direct overview when the primary action resumes a specific task.
+      overview.hidden=overview.href===qs('.is-current [data-open-module]',holder).href;
+      qs('.is-current .week-list-actions',holder).appendChild(overview);
+    }
+    qsa('.week-description',holder).forEach(el=>{
+      el.open=expanded.includes(el.closest('article').dataset.weekId);
+    });
+    filterWeeks();
   }
 
   function renderTraining(){
@@ -196,7 +288,7 @@
     let id=progress.done>=2?'reaction':'cards';
     if(selectedLevel==='expert')id='expert';
     const item=current.training.find(entry=>entry.id===id)||current.training[0];
-    qs('#trainingRecommendation').textContent=`${item.title} · ${item.subtitle}`;
+    qs('#trainingRecommendation').textContent=item.title;
     qs('#trainingRecommendationText').textContent=item.description;
     qs('[data-start-recommended]').dataset.startTraining=item.id;
   }
@@ -299,7 +391,11 @@
     document.body.classList.toggle('view-large',!!settings.large);
     document.body.classList.toggle('view-contrast',!!settings.contrast);
     document.body.classList.toggle('view-motion',!!settings.motion);
-    qsa('[data-setting]').forEach(button=>button.classList.toggle('is-active',!!settings[button.dataset.setting]));
+    qsa('[data-setting]').forEach(button=>{
+      const active=!!settings[button.dataset.setting];
+      button.classList.toggle('is-active',active);
+      button.setAttribute('aria-pressed',String(active));
+    });
   }
 
   function showToast(message){
@@ -312,6 +408,13 @@
   }
 
   function bindEvents(){
+    const query=qs('#weekQuery'), filter=qs('#weekFilter');
+    query.addEventListener('input',filterWeeks);
+    filter.addEventListener('change',filterWeeks);
+    function clearQuery(){query.value='';filterWeeks();query.focus();}
+    qs('#clearSearch').addEventListener('click',clearQuery);
+    qs('#resetWeeks').addEventListener('click',()=>{filter.value='all';clearQuery();});
+
     document.addEventListener('click',event=>{
       const view=event.target.closest('[data-view-target]');
       if(view){event.preventDefault();setView(view.dataset.viewTarget);return;}
@@ -357,6 +460,8 @@
         moduleState=readModuleState(current);
         selectedLevel=resolveLevel();
         renderAll();
+      }else if(modules.some(m=>m.storageKey===event.key)){
+        renderWeeks();
       }
     });
     window.addEventListener('franz-cloud-state-applied',event=>{
@@ -364,6 +469,8 @@
         moduleState=readModuleState(current);
         selectedLevel=resolveLevel();
         renderAll();
+      }else if(modules.some(m=>m.id===event.detail.moduleId)){
+        renderWeeks();
       }
     });
   }

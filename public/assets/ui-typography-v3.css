@@ -668,7 +668,7 @@ body.view-large :is(.level-card,.level-select-card,.mission-card,.reserve-card,.
   .topbar .brand-title { color:var(--fa-ink); font-weight:700; }
   .topbar .brand-subtitle { font-weight:400; }
   .app-main :is(.hero,.path-hero,.selection-hero,.training-hero,.mission-hero,.task-banner) h1 {
-    font-family:var(--fa-display); font-weight:700!important;
+    font-family:var(--fa-display); font-weight:800!important; letter-spacing:-.04em;
     text-wrap:balance; overflow-wrap:anywhere;
   }
   body:not(.view-contrast) .app-main :is(.hero,.path-hero,.selection-hero,.training-hero,.mission-hero) h1 {

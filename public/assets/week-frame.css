@@ -208,7 +208,7 @@ html[data-atelier-week="45"] .phasehead .eyebrow { color:var(--af-red); }
   html[data-atelier-page] .af-top::before,.af-frame .af-mark::after{display:none}
   .af-mast{min-height:80px}
   .af-frame .af-mark{background:white url(signet.svg) center/contain no-repeat;border-radius:0;color:transparent;width:2.55rem;height:2.45rem}
-  .af-brand strong{letter-spacing:-.045em}
+  .af-brand strong{font:800 1.1rem/1.26 var(--fa-display);letter-spacing:-.039em}
   .af-brand small{font-size:.81rem;font-weight:400}
   .af-frame .af-control,.af-frame select{font-size:.91rem;padding:.56rem .85rem;border-radius:.62rem;line-height:1.38;border-color:#bccbe0;color:var(--fa-ink);text-align:center}
   .af-frame .af-control{min-width:44px}
@@ -237,7 +237,7 @@ html[data-atelier-week="45"] .phasehead .eyebrow { color:var(--af-red); }
   html[data-atelier-page] :is(.hero,.weekHero,.pagehead,.head,.page-intro,.af-intro,.wk-hero,.w48-intro,.wk-heading,.phasehead,.intro) h1,
   html[data-atelier-page] #main :is(.wk-hero,.wk-heading,.pagehead,.intro,.hero,.w48-intro) h1,
   html[data-atelier-tool] main>h1{
-    font-family:var(--fa-display);font-weight:700;line-height:1.12;letter-spacing:-.043em;text-wrap:pretty
+    font-family:var(--fa-display);font-weight:800;line-height:1.15;letter-spacing:-.042em;text-wrap:pretty
   }
   html[data-atelier-page] #main :is(.wk-hero,.w48-intro) h1{font-size:clamp(2rem,4.25vw,3.3rem);margin:.25em 0}
   html[data-atelier-page] #main .wk-heading h1{font-size:clamp(1.8rem,3.3vw,2.47rem)}
@@ -293,7 +293,7 @@ html[data-atelier-week="45"] .phasehead .eyebrow { color:var(--af-red); }
   html[data-atelier-tool] .stage #main .clock-demo p{background:transparent}
   html[data-atelier-tool] #main .training-nav a{border-color:var(--fa-blue);color:var(--fa-ink)}
   html[data-atelier-tool] #main :is(.exercise-tiles button,.launch-choice){border-radius:.75rem}
-  html[data-atelier-tool] #main .launch-main h2{font-family:var(--fa-display);font-weight:700}
+  html[data-atelier-tool] #main .launch-main h2{font-family:var(--fa-display);font-weight:800}
   html[data-atelier-tool] #main .launch-main{background:var(--fa-ink)}
   html[data-atelier-tool] #main .launch-main #quickRound{background:#fff;color:var(--fa-ink);border-color:white;border-radius:.6rem}
   html[data-atelier-tool] #main .launch-main #quickRound:hover{background:var(--fa-soft)}
