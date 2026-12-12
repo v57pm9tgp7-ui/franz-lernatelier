@@ -1,8 +1,8 @@
-const CACHE = 'franz-lernatelier-paris-20261212-1';
+const CACHE = 'franz-lernatelier-paris-20261212-photos1';
 const FILES = [
-  './assets/maison.css', './assets/accueil.css', './assets/signet.svg', './assets/reveil.svg',
+  './assets/maison.css', './assets/accueil.css?v=photos1', './assets/signet.svg', './assets/reveil.svg',
   './assets/fonts/body.woff2', './assets/fonts/bold.woff2', './assets/fonts/display.woff2',
-  './assets/montmartre.webp', './assets/seine.webp',
+  './assets/montmartre.webp?v=CKn6fbGPOpE', './assets/seine.webp?v=pqmy90uUxuc', './assets/seine-panorama.webp?v=XjbKcdem3DY',
   './assets/app.js?v=20261212', './assets/atelier-navigation.js?v=20261012-42',
   './data/modules.js?v=20261209-teams', './assets/week42-data.js?v=20261013-final',
   './module/woche-50/', './module/woche-50/index.html', './module/woche-50/abschluss.css',

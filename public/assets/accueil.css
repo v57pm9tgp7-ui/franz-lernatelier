@@ -34,7 +34,7 @@ svg{width:1.24em;height:1.24em;vertical-align:middle;stroke:currentColor;stroke-
 .login-open .site-main,.login-open .site-header,.login-open .mobile-nav{display:none!important}
 .login-gate{position:fixed;inset:0;z-index:400;background:white;overflow:auto;overscroll-behavior:contain}
 .login-card{display:grid;min-height:100%;grid-template-columns:min(52%,98vh) 1fr}
-.login-picture{position:relative;min-width:0;background:#afd5ff url(seine.webp) 50% 39%/cover no-repeat}
+.login-picture{position:relative;min-width:0;background:#dbc6ac url(seine.webp?v=pqmy90uUxuc) 38% 28%/cover no-repeat}
 .login-picture .place{bottom:1.75rem;left:1.75rem;right:auto}
 .login-panel{min-width:0;display:flex;align-items:center;justify-content:center;padding:clamp(2rem,5vw,6rem)}
 .login-body{width:min(100%,27rem)}
@@ -64,7 +64,7 @@ input::placeholder{color:#60718b;opacity:1}
 @media(max-width:850px){.login-card{grid-template-columns:40% 1fr}.login-panel{padding:2rem}}
 @media(max-width:680px){
   .login-card{display:flex;flex-direction:column}
-  .login-picture{height:clamp(8.5rem,24vh,14rem);background-image:url(montmartre.webp);background-position:64% 3%}
+  .login-picture{height:clamp(8.5rem,44vw,19rem);background-image:url(seine-panorama.webp?v=XjbKcdem3DY);background-position:50% 24%}
   .login-picture .place{display:none}
   .login-panel{padding:1.25rem max(1.25rem,5vw) 2rem;align-items:start}
   .login-brand{margin-bottom:1.5rem}
@@ -134,7 +134,7 @@ body.is-workspace-fullscreen .ui-fullscreen-exit{display:flex!important;position
 .week-hero,.week-hero-visual,.week-details,.next-card,.exam-prep-feature,.week-list-card,.training-card,.recommended-training,.quick-card,.atelier-disclosure{border:1px solid var(--fa-line);border-radius:var(--round);background:#fff;box-shadow:var(--fa-shadow);min-width:0}
 .week-hero{display:grid;grid-template-columns:1fr 48%;overflow:hidden;position:relative}
 .week-hero-copy{padding:clamp(1.6rem,3vw,2.9rem);min-width:0}
-.montmartre{position:relative;background:#abd6f8 url(montmartre.webp) 65% top/cover no-repeat}
+.montmartre{position:relative;background:#e0d7ce url(montmartre.webp?v=CKn6fbGPOpE) 49% 55%/cover no-repeat}
 .hero-meta,.hero-actions,.week-badge,.state-badge,.next-meta,.next-meta span,.week-foot,.save-note,.module-facts,.progress-head,.week-index-heading,.section-heading{display:flex;align-items:center;flex-wrap:wrap}
 .hero-meta{gap:1rem;font-size:.9em;font-weight:700}
 .week-badge{color:var(--fa-blue);gap:.2em}
@@ -253,6 +253,9 @@ body.is-workspace-fullscreen .ui-fullscreen-exit{display:flex!important;position
 .help-steps strong{color:var(--fa-ink)}
 .help-steps>div{align-items:start;grid-template-columns:auto 1fr}
 .help-note{background:var(--fa-soft);padding:1.2em;border-radius:1rem;margin:1.25rem 0}
+.photo-credits{margin-top:1.5rem;border-top:1px solid var(--fa-line);color:var(--fa-muted);font-size:.9em}
+.photo-credits summary{padding:.9rem 0;cursor:pointer}
+.photo-credits p+p{margin-top:.6rem}
 .toast{position:fixed;z-index:180;bottom:1rem;left:50%;transform:translate(-50%,1rem);border-radius:.75rem;background:var(--fa-ink);color:white;padding:.8em 1.25em;opacity:0;pointer-events:none;width:max-content;max-width:90vw}
 .toast.is-visible{opacity:1;transform:translate(-50%,0)}
 
@@ -313,7 +316,7 @@ body.is-workspace-fullscreen .ui-fullscreen-exit{display:flex!important;position
   .site-main{padding-bottom:calc(6.5rem + env(safe-area-inset-bottom))}
   .toast{bottom:5.5rem}
   .week-hero{grid-template-columns:1fr}
-  .montmartre{grid-row:1;min-height:clamp(8rem,29vw,14rem);background-position:60% 0}
+  .montmartre{grid-row:1;min-height:clamp(8.5rem,40vw,18rem);background-position:50% 56%}
   .montmartre .place{bottom:.65rem;right:.65rem;font-size:.75rem}
   .week-hero-copy{padding:var(--pad)}
   .week-body,.week-details,.support-demo{display:flex;flex-direction:column;align-items:stretch}
@@ -374,6 +377,8 @@ body.is-workspace-fullscreen .ui-fullscreen-exit{display:flex!important;position
 
 /* Auf kleinen Geräten darf «Trainieren» auch bei vergrösserter Schrift in einer Zeile bleiben. */
 @media(max-width:500px){
+  .montmartre .place{right:.45rem;bottom:.4rem;padding:.27rem .55rem;gap:.2rem}
+  .montmartre .place svg{width:.88rem;height:.88rem}
   .mobile-nav{grid-template-columns:1fr 1.08fr 1.33fr .8fr}
   .mobile-nav button{font-size:clamp(.875rem,4.3vw,.78em)}
   .state-badge:before{display:none}
@@ -382,7 +387,6 @@ body.is-workspace-fullscreen .ui-fullscreen-exit{display:flex!important;position
   .login-panel{padding-block:1.2rem 1.7rem}
   .login-brand{margin-bottom:1.2rem}
   .login-local{font-size:1rem}
-  .login-picture{height:clamp(7rem,22vh,12rem)}
 }
 @media(max-width:380px){
   .mobile-nav button{font-size:.875rem}
