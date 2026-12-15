@@ -1,0 +1,92 @@
+/* Week 51 · verb practice */
+#main a.pdf51,dialog .pdf51{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;padding:.43rem .75rem;min-height:44px;font-size:.88rem;font-weight:700;color:#065a49;background:var(--fa-mint);border-radius:.6rem;border:1px solid #afd4c9;text-decoration:none}
+.pdf51 span{font-size:1.25rem;line-height:1}
+#main a.pdf51:hover,dialog .pdf51:hover{border-color:var(--green);text-decoration:underline}
+.tbar,.tFoot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.7rem;margin:0 0 1rem}
+.tFoot{margin:1.15rem 0}
+.switch51{background:white;border:1px solid var(--rule);display:inline-flex;gap:.25rem;padding:.23rem;border-radius:.76rem}
+#main .switch51 a{display:flex;align-items:center;justify-content:center;color:var(--quiet);font-size:.92rem;font-weight:700;padding:.55rem 1rem;border-radius:.55rem;min-height:44px;text-decoration:none}
+#main .switch51 a[aria-current],#main .switch51 a:hover{background:var(--ice);color:var(--blue)}
+.tGrid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(16rem,1fr);gap:1rem}
+.tHero{border-radius:1rem;background:#102b56;color:white;padding:1.4rem 1.6rem;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+#main .tHero h1{margin:.3rem 0;font-size:clamp(1.65rem,3.6vw,2.05rem)}
+#main .tHero p{margin:.2rem 0 .3rem;color:#eef5ff;font-size:1rem;line-height:1.45;max-width:36rem}
+#main .tHero button.primary{background:#fff;color:#123c9a;border-color:white}
+#main .tHero button.primary:hover{background:#e6efff}
+#main .tHero button.light{background:transparent;color:white;border-color:#acc2ec}
+#main .tHero button.light:hover{background:#254777}
+.tHero .tCaption,.sub51{font-size:.85rem;color:#c6dafe}
+.sub51{margin-top:.6rem}
+.tCaption{font-weight:700;letter-spacing:.022em}
+.tStatus{display:flex;flex-direction:column;justify-content:center;padding:1.15rem}
+#main .tStatus h2{margin:0;font-size:1.1rem}
+.tNumber{font:800 2.1rem/1.2 var(--fa-display);display:block;color:var(--ink51);margin-top:.5rem}
+.tNumber small{font:700 1.03rem/1 var(--fa-text);color:var(--quiet)}
+#main .tStatus p{margin:.12rem 0}
+.statsrow,.tStudyGrid,.tiles51{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+#main .statsrow button{font-size:.86rem;padding:.45rem;display:flex;flex-wrap:wrap;gap:.3rem}
+#main .statsrow b{font-size:1.08rem}
+#main .statsrow .active{background:var(--ice);color:var(--blue);border-color:#92b7fd}
+.tFilter{margin-top:1rem;padding:.95rem 1.15rem .65rem}
+.filterrow{display:grid;grid-template-columns:1.13fr .82fr .8fr 1.1fr;gap:.8rem}
+#main .filterrow label,dialog .tSearch{display:block;color:var(--quiet);font-size:.84rem;font-weight:700}
+.filterrow select,dialog .tSearch input{display:block;width:100%;border:1.3px solid #8b9eb9;border-radius:.6rem;background:white;color:var(--ink51);min-height:2.55rem;padding:.45rem .6rem;margin:.28rem 0;font:700 .92rem/1.35 var(--fa-text);text-overflow:ellipsis}
+.tFilter .heading{margin-top:.15rem}
+.tHead{margin:1.3rem 0 .7rem}
+#main .tHead h2{margin:0}
+#main button.tTile{display:grid;grid-template-columns:2.45rem minmax(0,1fr) 1rem;gap:.8rem;align-items:center;text-align:left;padding:1.05rem;border-radius:.84rem;box-shadow:var(--fa-shadow);border:1px solid var(--rule);font-size:1rem;line-height:1.32}
+#main button.tTile:hover{border-color:#89a5e5;background:#f9fbff}
+#main .tTile small{display:block;font-weight:400;font-size:.88rem;color:var(--quiet);margin-top:.23rem;line-height:1.4}
+.tSymbol{display:flex;background:#eaf1ff;color:var(--blue);align-items:center;justify-content:center;height:2.45rem;width:2.45rem;font:800 1.05rem/1.25 var(--fa-display);border-radius:.7rem}
+.tTile:nth-child(4n+3) .tSymbol,.tTile:nth-child(4n+4) .tSymbol{color:var(--green);background:var(--fa-mint)}
+.arr51{color:var(--blue)}
+.tPractice{max-width:44rem;margin:auto}
+#main .tPractice h1{font-size:1.5rem;margin:0}
+.tPractice .heading{margin-bottom:.5rem}
+.tStudy,.tAnswer,.tResult{border:1px solid var(--rule);padding:1rem;border-radius:.8rem;margin:.3rem 0}
+#main .tStudy h2{color:var(--blue);margin:0;font-size:1.2rem}
+#main .tStudy p{margin:.8rem 0 .2rem;font-weight:700}
+.tBadge{color:#113d9c;background:var(--ice);padding:.3rem .5rem;border-radius:.5rem;font-weight:700}
+.tPractice .msg strong{font:800 1.23rem/1.48 var(--fa-display);display:block;margin:.25rem 0}
+#main .tBreak{display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:.55rem}
+.tBreak>div{padding:.7rem .9rem;border-radius:.7rem;background:var(--ice);color:#113d9c;font-size:.85rem}
+.tBreak b{display:block;font-size:1.06rem}
+#main .tAnswer p{margin:0}
+dialog .pick51,.trEntry{display:flex;align-items:center;gap:.7rem;min-height:2.55rem;border-bottom:1px solid var(--rule);padding:.43rem .2rem;cursor:pointer}
+dialog .pick51 input{width:1.1rem;height:1.1rem;accent-color:var(--blue);flex-shrink:0}
+dialog .pick51:has(:checked){background:var(--ice)}
+.trEntry{display:block;padding:.25rem .1rem}
+.tForms{display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:.5rem;font-size:.93rem}
+.tForms span{border-radius:.5rem;padding:.55rem;background:var(--ice)}
+.tStick{position:sticky;bottom:-1.35rem;background:white;padding:.7rem 0}
+.tResult{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap;font-size:.9rem}
+dialog button:disabled{opacity:.65;cursor:default}
+dialog [hidden]{display:none!important}
+@media(max-width:920px){
+ .tGrid{grid-template-columns:minmax(0,1fr)}
+ .filterrow{grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
+ .tStatus{display:grid;grid-template-columns:1fr 1fr;align-items:center;column-gap:1rem;padding:.75rem 1rem}
+ .tStatus .heading,.tStatus .track{grid-column:1/-1}
+ .tStatus .track{margin:.6rem 0}
+ .tStatus .statsrow{grid-column:1/-1}.tStatus .tNumber{margin:0;font-size:1.6rem}
+ .tGrid{gap:.7rem}
+ .tHero{padding:1.1rem}
+}
+@media(max-width:600px){
+ .tbar{gap:.5rem;margin-bottom:.7rem}.switch51{width:100%}
+ #main .switch51 a{flex:1 1 0;font-size:.87rem;padding:.45rem .2rem}
+ #main .tbar a.pdf51{width:100%}
+ #main .topline .pdf51{font-size:.78rem;padding:.3rem .45rem}
+ #main .topline{justify-content:space-between}
+ #main .tHero .actions{width:100%}.tHero .actions button{width:100%}
+ .tiles51,.tStudyGrid{grid-template-columns:minmax(0,1fr)}
+ #main button.tTile{padding:.82rem .65rem;gap:.5rem}
+ .tFilter{padding:.7rem}.tFilter .heading{gap:.15rem}
+ #main .filterrow label{font-size:.78rem}
+ .filterrow select{font-size:.87rem;padding:.3rem .25rem}
+ dialog .pick51{flex-wrap:wrap;gap:.4rem}
+ #main .tPractice h1{font-size:1.28rem}
+ #main .tPractice .heading{gap:.2rem}
+}
+@media(max-width:370px){.filterrow{grid-template-columns:minmax(0,1fr)}}
+

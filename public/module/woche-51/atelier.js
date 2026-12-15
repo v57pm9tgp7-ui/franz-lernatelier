@@ -20,16 +20,17 @@ function save(){
 function button(doWhat,label,cls='link'){return '<button type="button" class="'+cls+'" data-do="'+doWhat+'">'+label+'</button>'}
 function link(p,label,cls=''){return '<a href="#'+p+'" class="'+cls+'">'+label+'</a>'}
 const names=Object.fromEntries(wk.missionList.map(m=>[m.anchor,m.title]));
-Object.assign(names,{tag2:'Nach zwei Tagen',tag7:'Nach sieben Tagen',extra:'Perspektivwechsel',bilanz:'Mein Lernstand',training:'Meine Verben',frei:'Einzeltraining'});
+Object.assign(names,{tag2:'Nach zwei Tagen',tag7:'Nach sieben Tagen',extra:'Perspektivwechsel',bilanz:'Mein Lernstand',training:'17 être-Verben','training/alle':'Gesamttraining',einzeln:'Meine Verben',frei:'Einzeltraining'});
 const act=()=>parts.indexOf(page);
 function rail(){
  const section=b=>'<div class="cap">Etappe '+(b?'B · Passé composé':'A · Présent')+' · 45 Min.</div>'+parts.slice(4*b,4*b+4).map((p,j)=>{
  const done=bank[p].every((_,n)=>state.r[p+n]?.result);
  return '<a href="#'+p+'" '+(p===page?'aria-current="step"':'')+' class="'+(done?'done':'')+'"><span class="num">'+(done?'✓':(j+1+b*4))+'</span>'+names[p]+'</a>'}).join('');
- return '<nav class="rail" aria-label="Lernweg"><h2>Ihr Lernweg</h2>'+section(0)+'<hr>'+section(1)+'<hr><div class="cap">Später wiederholen</div>'+link('tag2','Nach zwei Tagen')+link('tag7','Nach sieben Tagen')+link('extra','Extra · Perspektivwechsel')+'</nav>'
+ return '<nav class="rail" aria-label="Lernweg"><h2>Ihr Lernweg</h2>'+section(0)+'<hr>'+section(1)+'<hr><div class="cap">Verbentraining</div>'+link('training','17 être-Verben')+link('training/alle','Gesamttraining · 39 Verben')+'<hr><div class="cap">Später wiederholen</div>'+link('tag2','Nach zwei Tagen')+link('tag7','Nach sieben Tagen')+link('extra','Extra · Perspektivwechsel')+'</nav>'
 }
+const pdf51='<a class="pdf51" download="Verbenliste_17_etre.pdf" href="Verbenliste_17_etre.pdf" aria-label="Verbenliste mit den 17 être-Verben als PDF herunterladen"><span aria-hidden="true">↓</span> Verbenliste · PDF</a>';
 function top51(){
- return '<div class="topline"><span class="cap">Woche 51 · 17 être-Verben · A2</span><div class="flex">'+button('plan','Lernweg','')+button('ref','Verbenliste','')+button('report','Lernstand','')+'</div></div>'
+ return '<div class="topline"><span class="cap">Woche 51 · 17 être-Verben · A2</span>'+pdf51+'<div class="flex">'+button('plan','Lernweg','')+button('ref','Verbenliste','')+button('report','Lernstand','')+'</div></div>'
 }
 function dialog(title,html){
  pop.innerHTML='<div class="heading"><h2 id="dlgTitle">'+title+'</h2>'+button('close','Schliessen','')+'</div>'+html;
@@ -43,7 +44,7 @@ function verbCard(i,b=false,lookup=false){
 }
 function showRef(b){
  if(q&&r&&!r.result){r.help=true;save();controls()}
- dialog('17 Verben · '+(b?'Passé composé':'Présent'),'<p>Dies ist unsere Auswahl. Es gibt weitere Verben mit '+fr('être')+'. Öffnen Sie die Formen unter jedem Beispiel.</p>'+button(b?'refA':'refB',b?'Zum Présent':'Zu Etappe B · Partizipien','')+(b?'<div class="note">'+fr(aux)+'<br>Beispiele mit '+fr('être')+' in der Bedeutung des Satzes. '+fr('Il est passé par Berne')+' und '+fr('Il a passé deux jours à Berne')+' zeigen zwei verschiedene Verwendungen.</div>':'')+ranges.map((g,j)=>'<h3>'+groups[j]+'</h3>'+g.map(i=>verbCard(i,b,true)).join('')).join(''))
+ dialog('17 Verben · '+(b?'Passé composé':'Présent'),pdf51+'<p>Dies ist unsere Auswahl. Es gibt weitere Verben mit '+fr('être')+'. Öffnen Sie die Formen unter jedem Beispiel.</p>'+button(b?'refA':'refB',b?'Zum Présent':'Zu Etappe B · Partizipien','')+(b?'<div class="note">'+fr(aux)+'<br>Beispiele mit '+fr('être')+' in der Bedeutung des Satzes. '+fr('Il est passé par Berne')+' und '+fr('Il a passé deux jours à Berne')+' zeigen zwei verschiedene Verwendungen.</div>':'')+ranges.map((g,j)=>'<h3>'+groups[j]+'</h3>'+g.map(i=>verbCard(i,b,true)).join('')).join(''))
 }
 function norm(s){return String(s).normalize('NFC').toLowerCase().trim().replace(/[’`‘ʼ]/g,"'").replace(/\s*'\s*/g,"'").replace(/\s+/g,' ').replace(/[.!?]+$/,'').trim()}
 const plain=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
@@ -136,7 +137,8 @@ function go(p){if(pop.open)pop.close();if(location.hash==='#'+p)navigate();else 
 function move(n){idx=n;if(page!=='frei')state.pos[page]=idx;render()}
 function render(){
  visibleHelp='';feedback='';r=q=null;
- if(page==='training'||page==='bilanz'){out.innerHTML=top51()+overview();focusPage();return}
+ if(page==='training'||page==='training/alle'){Trainer51.open(page);return}
+ if(page==='einzeln'||page==='bilanz'){out.innerHTML=top51()+overview();focusPage();return}
  const end=idx===list.length, sc=page==='szenen'&&!end&&idx%3===0&&!state.cards[idx];
  const m=wk.missionList[act()], count=list.filter((_,n)=>state.r[page+n]?.result).length;
  const title=page==='einstieg'&&!idx?'On se retrouve à Berne ?':names[page];
@@ -235,10 +237,11 @@ function finish(){
  return s
 }
 function overview(){
- const training=page==='training';
+ const training=page==='einzeln';
  let s='<section class="panel"><h1>'+names[page]+'</h1><p>'+(training?'Wählen Sie eine Aufgabe. Sie können jederzeit wechseln.':'Hier sehen Sie, welche Wörter Sie schon selbst geschrieben haben. Eine Auswahlantwort allein zählt als Erkennen. «Nach Pause» setzt mindestens 24 Stunden Abstand voraus.')+'</p>';
  s+='<div class="actions">'+link(state.last,'Zurück zur letzten Runde','cta')+link('tag2','Tag 2')+link('tag7','Tag 7')+'</div>';
  if(!training){
+ s+='<p>'+link('training','Zu den Trainingsrunden und den Fehlern')+'</p>';
  s+='<p>Selbst geschrieben · <b>'+V.filter((_,i)=>state.verbs[i]?.solo).length+' von 17</b>. Ein Treffer gilt nur für die geübte Form.</p>';
  s+='<details><summary>Ergebnisse je Runde</summary>'+parts.concat(['tag2','tag7','extra']).map(p=>{
  let all=Object.keys(state.r).filter(k=>k.startsWith(p)&&state.r[k].result).map(k=>state.r[k].result);
@@ -259,6 +262,7 @@ out.addEventListener('input',e=>{
  save()
 });
 out.addEventListener('submit',e=>{
+ if(e.target.id!=='task')return;
  e.preventDefault();if(r.result){move(idx+1);return}
  const msg=evaluate(q,r.answer);
  if(!msg){attempt(r.tries||r.help?'guided':'solo');return}
@@ -272,14 +276,14 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('button[data-do]');if(!b)return;
  const x=b.dataset.do;
  if(x==='close'){pop.close();return}
- if(x==='plan'){dialog('Woche 51',rail()+link('training','Alle Verben einzeln üben'));return}
+ if(x==='plan'){dialog('Woche 51',rail()+link('einzeln','Alle Verben einzeln üben'));return}
  if(x==='level'){dialog('Starthilfe für die Übungen','<p>Bei der Standortbestimmung, beim Lerncheck und in den Kurzrunden beginnen Sie immer ohne Vorlage. Aufgerufene Hilfen bleiben vermerkt.</p>'+wk.levels.map(l=>'<p>'+button('choose:'+l.id,l.label+(level===l.id?' ✓':''),'')+' '+l.note+'</p>').join(''));return}
  if(x.startsWith('choose:')){pop.close();level=x.split(':')[1];state.level=level;try{localStorage.setItem(key,JSON.stringify({...read(key),globalLevel:level}))}catch{}render();return}
  if(x==='report'){go('bilanz');return}
  if(x==='goals'){dialog('Ihre Ziele · Etappe '+(block?'B':'A'),'<ul>'+goals[block].map(g=>'<li>'+g+'</li>').join('')+'</ul><p>Versuchen Sie im Lerncheck je zwei Aufgaben pro Ziel ohne Hilfe. Sie erhalten eine Empfehlung für die nächste Übung.</p>');return}
  if(x.startsWith('ref')){showRef(x==='refB'||(x==='ref'&&block));return}
  if(x==='reset'){dialog('Woche 51 zurücksetzen?','<p>Alle Eingaben und Ergebnisse dieser Woche werden für diesen Zugang in diesem Browser gelöscht. Andere Wochen bleiben bestehen.</p>'+button('clear','Ja, zurücksetzen','primary')+' '+button('close','Abbrechen',''));return}
- if(x==='clear'){pop.close();state=clean();try{localStorage.setItem(key,JSON.stringify({...read(key),missionDone:{},answers:{},currentMission:1,resetAt:Date.now()}))}catch{}save();el('.storage').open=false;go('einstieg');return}
+ if(x==='clear'){pop.close();drillId='';state=clean();try{localStorage.setItem(key,JSON.stringify({...read(key),missionDone:{},answers:{},currentMission:1,resetAt:Date.now()}))}catch{}save();el('.storage').open=false;go('einstieg');return}
  if(x==='direct'){go('aufbau');return}
  if(x.startsWith('drill:')){
  drillId=x.split(':')[1];state.activeDrill=drillId;if(state.r[drillId]?.result)delete state.r[drillId];go('frei');return
@@ -300,7 +304,7 @@ document.addEventListener('click',e=>{
  }
  if(x.startsWith('jump:')){move(+x.split(':')[1]);return}
  if(x==='prev'){move(idx-1);return}
- if(x==='next'||x==='skip'){if(page==='frei')go('training');else move(idx+1);return}
+ if(x==='next'||x==='skip'){if(page==='frei')go('einzeln');else move(idx+1);return}
  if(x==='hide'){state.cards[idx]=true;render();return}
  if(x==='scene'){if(!r.result)r.help=true;save();controls();dialog('Beispiele',ranges[Math.floor(idx/3)].map(i=>verbCard(i)).join(''));return}
  if(x==='show'){attempt('seen');return}

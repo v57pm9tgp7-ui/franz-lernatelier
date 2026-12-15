@@ -48,10 +48,11 @@ window.FRANZ_MODULES = [
       {id:7,anchor:'nachrichten',title:'Von gestern berichten',description:'Schreiben Sie ganze Verbgruppen in kurzen Nachrichten.',time:'11 Min.',form:'Einzelarbeit'},
       {id:8,anchor:'check-b',title:'Lerncheck B · Die Rückfahrt',description:'Vergleichen Sie zwei Nachrichten und korrigieren Sie einen Bericht.',time:'10 Min.',form:'Einzelarbeit'}
     ],
-    navigation:{training:'#training',more:[['Mein Lernstand','#bilanz'],['Nach zwei Tagen','#tag2'],['Nach sieben Tagen','#tag7'],['Perspektivwechsel','#extra']]},
+    navigation:{training:'#training',more:[['17 être-Verben trainieren','#training'],['Gesamttraining · 39 Verben','#training/alle'],['Einzeltraining','#einzeln'],['Mein Lernstand','#bilanz'],['Nach zwei Tagen','#tag2'],['Nach sieben Tagen','#tag7'],['Perspektivwechsel','#extra']]},
     training:[
-      {id:'cards',anchor:'training',title:'Meine Verben',subtitle:'Freie Auswahl',description:'Wählen Sie ein Verb und üben Sie Bedeutung, Présent oder Passé composé.',icon:'cards',color:'sky',time:'3–5 Min.'},
-      {id:'reaction',anchor:'tag2',title:'Nach zwei Tagen',subtitle:'Erinnern',description:'Rufen Sie die Formen ohne Vorlage ab.',icon:'bolt',color:'mint',time:'3–5 Min.'},
+      {id:'cards',anchor:'training',title:'17 être-Verben',subtitle:'Woche 51',description:'Lernen Sie vier Verben pro Runde und wiederholen Sie schwierige Formen. Hier finden Sie auch die Verbenliste als PDF.',icon:'cards',color:'sky',time:'3–5 Min.'},
+      {id:'reaction',anchor:'training/alle',title:'Gesamttraining',subtitle:'39 Verben',description:'Üben Sie die 25 bekannten und die 17 Verben aus Woche 51 gemeinsam. Drei Verben gehören zu beiden Gruppen.',icon:'bolt',color:'mint',time:'5–10 Min.'},
+      {id:'later',anchor:'tag2',title:'Nach zwei Tagen',subtitle:'Erinnern',description:'Rufen Sie die Formen ohne Vorlage ab.',icon:'bolt',color:'mint',time:'3–5 Min.'},
       {id:'expert',anchor:'tag7',title:'Nach sieben Tagen',subtitle:'Gemischte Runde',description:'Wenden Sie die Verben in neuen Sätzen an.',icon:'cards',color:'coral',time:'3–5 Min.'},
       {id:'extra',anchor:'extra',title:'Perspektivwechsel',subtitle:'Vertiefung',description:'Wechseln Sie den Standort und unterscheiden Sie zwei Bedeutungen.',icon:'bolt',color:'violet',time:'5 Min.'}
     ]
