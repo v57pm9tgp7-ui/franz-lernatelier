@@ -48,7 +48,7 @@ window.FRANZ_MODULES = [
       {id:7,anchor:'nachrichten',title:'Von gestern berichten',description:'Schreiben Sie ganze Verbgruppen in kurzen Nachrichten.',time:'11 Min.',form:'Einzelarbeit'},
       {id:8,anchor:'check-b',title:'Lerncheck B · Die Rückfahrt',description:'Vergleichen Sie zwei Nachrichten und korrigieren Sie einen Bericht.',time:'10 Min.',form:'Einzelarbeit'}
     ],
-    navigation:{training:'#training',more:[['17 être-Verben trainieren','#training'],['Gesamttraining · 39 Verben','#training/alle'],['Einzeltraining','#einzeln'],['Mein Lernstand','#bilanz'],['Nach zwei Tagen','#tag2'],['Nach sieben Tagen','#tag7'],['Perspektivwechsel','#extra']]},
+    navigation:{training:'#training',more:[['Videothek · Destination France','videothek/'],['17 être-Verben trainieren','#training'],['Gesamttraining · 39 Verben','#training/alle'],['Einzeltraining','#einzeln'],['Mein Lernstand','#bilanz'],['Nach zwei Tagen','#tag2'],['Nach sieben Tagen','#tag7'],['Perspektivwechsel','#extra']]},
     training:[
       {id:'cards',anchor:'training',title:'17 être-Verben',subtitle:'Woche 51',description:'Lernen Sie vier Verben pro Runde und wiederholen Sie schwierige Formen. Hier finden Sie auch die Verbenliste als PDF.',icon:'cards',color:'sky',time:'3–5 Min.'},
       {id:'reaction',anchor:'training/alle',title:'Gesamttraining',subtitle:'39 Verben',description:'Üben Sie die 25 bekannten und die 17 Verben aus Woche 51 gemeinsam. Drei Verben gehören zu beiden Gruppen.',icon:'bolt',color:'mint',time:'5–10 Min.'},
@@ -601,6 +601,8 @@ if (!document.currentScript?.hasAttribute('data-catalog-only')) {
 window.addEventListener('DOMContentLoaded', () => setTimeout(() => {
   const current = window.FRANZ_MODULES.find(module => module.status === 'current');
   if (!current) return;
+  const cinema = document.querySelector('.cinema51');
+  if (cinema) cinema.hidden = current.id !== 'woche-51-2026';
   const lead = document.getElementById('homeLead');
   if (lead && current.homeLead) lead.textContent = current.homeLead;
 

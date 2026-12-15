@@ -90,3 +90,22 @@ dialog [hidden]{display:none!important}
 }
 @media(max-width:370px){.filterrow{grid-template-columns:minmax(0,1fr)}}
 
+/* Direkter Zugang zur Videothek neben dem bestehenden Lernweg. */
+@font-face{font-family:France51;src:url("videothek/france.woff") format("woff");font-weight:700;font-display:swap}
+#main .cinema51{display:flex;align-items:center;position:relative;isolation:isolate;overflow:hidden;gap:1rem;margin-bottom:1rem;padding:.85rem 1.25rem;border-radius:1rem;background:#0c101c;color:white;text-decoration:none}
+.cinema51:before{content:"";position:absolute;inset:0 0 0 auto;width:63%;z-index:-1;background:linear-gradient(90deg,#0c101c,transparent 53%,#0c101c99),url("videothek/img/paris.webp") center 73%/cover}
+.cinema51 .play{border-radius:50%;flex:none;width:2.45rem;height:2.45rem;padding:.8rem;fill:currentColor;background:#e63937}
+#main .cinema51 small{display:block;font-size:.74rem;letter-spacing:.09em;line-height:1.4;text-transform:uppercase;color:#dce5fb}
+.cinema51 strong{font:800 1.35rem/1.2 var(--fa-display);letter-spacing:-.03em}
+.cinema51 b{font:700 1.23em/1 France51,var(--fa-text);letter-spacing:0}
+.cinema51 .arrow{margin-left:auto;width:1.55rem;height:1.55rem;flex:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;fill:none}
+#main .cinema51:is(:hover,:focus-visible){outline:3px solid var(--blue);outline-offset:3px}
+@media(max-width:600px){
+ #main .cinema51{gap:.65rem;padding:.8rem;margin-bottom:.8rem}
+ .cinema51:before{width:80%;opacity:.4;background-position:60% 58%}
+ .cinema51 strong{font-size:1.17rem}
+ #main .cinema51 small{font-size:.71rem}
+}
+@media(max-width:360px){.cinema51 .arrow{display:none}.cinema51 strong{font-size:1.1rem}}
+@media print{#main .cinema51{display:none}}
+

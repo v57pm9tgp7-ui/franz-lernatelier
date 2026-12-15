@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c0e14">
+  <meta name="description" content="Frankreich entdecken mit 28 französischen Videos, Wortschatz und einem eigenen Filmheft für Woche 51.">
+  <title>Destination France · Videothek · Woche 51 · Franz Lernatelier</title>
+  <link rel="icon" href="../../../assets/signet.svg">
+  <link rel="preload" as="image" href="img/paris.webp">
+  <link rel="preload" as="font" href="france.woff" type="font/woff" crossorigin>
+  <link rel="preload" as="font" href="../../../assets/fonts/manrope.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../assets/maison.css">
+  <link rel="stylesheet" href="kino.css">
+  <script data-catalog-only src="../../../data/modules.js?v=20261215-kino"></script>
+  <script defer src="films.js"></script>
+  <script defer src="credits.js"></script>
+  <script defer src="kino.js"></script>
+</head>
+<body>
+<a class="skip" href="#videos">Zu den Videos</a>
+<header class="bar">
+  <div class="wrap head">
+    <a class="brand" href="../../../" aria-label="Franz Lernatelier, Startseite"><img src="../../../assets/signet.svg" alt="" width="40" height="38"><span>Franz Lernatelier</span></a>
+    <nav aria-label="Videothek">
+      <button data-tab="all" aria-current="page">Entdecken</button>
+      <button data-tab="fav"><i data-ico="bookmark"></i>Meine Liste <span id="listCount"></span></button>
+      <button data-tab="seen"><i data-ico="done"></i>Gesehen</button>
+    </nav>
+    <div class="actions">
+      <a href="../" class="back"><i data-ico="left"></i>Woche 51</a>
+      <button class="iconbtn" id="searchBtn" aria-expanded="false" aria-controls="searchRow" aria-label="Videos suchen"><i data-ico="search"></i></button>
+      <button class="bookBtn" data-action="book"><i data-ico="book"></i><span>Filmheft</span><b id="count">0/4</b></button>
+    </div>
+  </div>
+</header>
+<main>
+  <section id="hero" aria-labelledby="headline">
+    <img id="panorama" alt="" src="img/paris.webp" fetchpriority="high">
+    <div class="wrap heroInner">
+      <div class="intro">
+        <div class="kicker"><span class="tricolor" aria-hidden="true"></span>Videothek <span class="sep">/</span> Woche 51</div>
+        <h1 id="headline" lang="fr">Destination <span>France<svg aria-hidden="true" viewBox="0 0 240 18"><path fill="currentColor" stroke="none" d="M1 15Q79 -5 164 3Q214 6 239 16Q151 0 9 18Z"/></svg></span></h1>
+        <p>Wählen Sie <strong>4 Videos aus mindestens 3 Themen</strong> und halten Sie Ihre Entdeckungen im Filmheft fest.</p>
+        <div class="heroBtns">
+          <button id="featured" class="primary"><i data-ico="play"></i><span>Paris entdecken</span></button>
+          <button data-action="help" class="secondary"><i data-ico="info"></i>So geht’s</button>
+        </div>
+      </div>
+      <div class="slider" aria-label="Videoempfehlungen">
+        <div class="featureInfo" aria-live="polite"><span id="place">Une journée à Paris</span><span id="runtime">10:23</span></div>
+        <div class="inline">
+          <button class="circle" data-shift="-1" aria-label="Vorherige Empfehlung"><i data-ico="left"></i></button>
+          <div id="dots" class="inline"></div>
+          <button class="circle" data-shift="1" aria-label="Nächste Empfehlung"><i data-ico="right"></i></button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="wrap library" id="videos" aria-label="Videos auswählen" tabindex="-1">
+    <div id="searchRow" hidden>
+      <label class="find"><i data-ico="search"></i><input type="search" id="query" aria-label="Suchbegriff" placeholder="Titel, Ort oder Thema suchen …" autocomplete="off"><button id="stopSearch" class="iconbtn" aria-label="Suche schliessen"><i data-ico="close"></i></button></label>
+    </div>
+    <div class="tools">
+      <div class="topics" role="group" aria-label="Thema auswählen"></div>
+      <button id="filterBtn" aria-expanded="false" aria-controls="filters"><i data-ico="filter"></i>Filter<b hidden></b></button>
+    </div>
+    <div id="filters" hidden>
+      <label>Niveau<select id="level"><option value="0">Alle Niveaus</option><option value="1">Leicht · A1–A2</option><option value="2">Mittel · A2</option><option value="3">Challenge · A2+ / B1</option></select></label>
+      <label>Videolänge<select id="length"><option value="0">Jede Länge</option><option value="1">Bis 5 Minuten</option><option value="2">Über 5 bis 10 Minuten</option><option value="3">Über 10 Minuten</option></select></label>
+      <label class="check"><input type="checkbox" id="unseen"> Nur ungesehene</label>
+      <button class="textBtn" data-action="reset">Filter zurücksetzen</button>
+    </div>
+    <div id="summary" class="sr" role="status"></div>
+    <div id="results"></div>
+    <noscript>Bitte aktivieren Sie JavaScript, damit Sie die Videos und Ihr Filmheft öffnen können.</noscript>
+  </section>
+</main>
+<footer class="wrap">
+  <a href="../"><i data-ico="left"></i>Zurück zu Woche 51</a>
+  <button data-action="help">Auftrag &amp; Hilfe</button>
+  <button data-action="credits">Quellen &amp; Datenschutz</button>
+  <button data-action="top">Nach oben <i data-ico="up"></i></button>
+</footer>
+<div role="status" class="toast" hidden></div>
+<div id="saveWarning" hidden role="alert">Speichern ist blockiert. Laden Sie Ihr Filmheft vor dem Schliessen herunter.</div>
+<dialog id="win" aria-labelledby="dialogTitle"></dialog>
+<div id="print"></div>
+</body>
+</html>
