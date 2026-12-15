@@ -227,6 +227,7 @@ progress::-moz-progress-bar{background:var(--mint)}
 .bookRow img{aspect-ratio:16/9;height:auto;border-radius:.55rem}
 .bookRow small,.snip{display:block;margin-top:.33rem;color:#d2d4de;font-size:.91rem;line-height:1.35}
 .snip{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bookRow>span{min-width:0;overflow-wrap:anywhere}
 .bookRow:hover strong{text-decoration:underline}
 .emptyBook{border:1px dashed #ffffff52;border-radius:var(--r);text-align:center;padding:2rem 1.1rem}
 .notebook details{margin-top:1.3rem}
@@ -359,7 +360,7 @@ progress::-moz-progress-bar{background:var(--mint)}
   .rowHead .circle{width:1.95rem;height:1.95rem}
   #filters{display:block}
   #filters label{display:block}
-  .bookRow{grid-template-columns:auto 1rem}
+  .bookRow{grid-template-columns:minmax(0,1fr) 1.3rem}
   .bookRow img{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
