@@ -25,11 +25,43 @@ window.FRANZ_TOPICS = [{"id":"se-presenter-2026","title":"Se présenter","subtit
 
 window.FRANZ_MODULES = [
   {
+    id: 'woche-51-2026', week:51, schoolYear:'2026/27', topicId:'etre-2026',
+    title:'On se retrouve à Berne ?', subtitle:'17 être-Verben · Présent und Passé composé',
+    description:'Lesen Sie kurze Nachrichten. Ergänzen Sie die passende Verbform und klären Sie, wann Sie jemanden am Bahnhof abholen.',
+    homeLead:'Wer fährt ab, wer kommt an? Üben Sie die 17 être-Verben in Ihrem Tempo. Beide Etappen können Sie einzeln bearbeiten.',
+    status:'current', href:'module/woche-51/', duration:'2 × 45 Minuten', missions:8, ownTraining:true,
+    get storageKey(){return window.FRANZ_MODULES.find(m=>m.week===48).storageKey.replace('W48_','W51_');},
+    levels:[
+      {id:'support',label:'Mit Beispiel',symbol:'+',range:'A2',color:'#15569b',soft:'#eaf2fb',note:'Ein Beispiel begleitet die Übungen.',supportTitle:'Ein Beispiel vergleichen',supportText:'Lesen Sie zuerst eine ähnliche Nachricht. In den Checks entscheiden Sie selbst, ob Sie Hilfe öffnen.',layers:['Beispiel','Tipp'],placeholder:'Je viens à midi'},
+      {id:'standard',label:'Ohne Hilfe',symbol:'●',range:'A2',color:'#153958',soft:'#eaf2fb',note:'Sie entscheiden bei jeder Aufgabe selbst.',supportTitle:'Aus dem Gedächtnis',supportText:'Versuchen Sie die Aufgabe zuerst allein. Tipp und Beispiel bleiben verfügbar.',layers:['Selbst schreiben','Dann prüfen'],placeholder:'Votre réponse …'},
+      {id:'hint',label:'Mit Tipp',symbol:'↗',range:'A2',color:'#10664f',soft:'#e6f6ef',note:'Ein kurzer Hinweis zeigt den ersten Schritt.',supportTitle:'Auf die Person achten',supportText:'Ein Tipp erscheint bei den Übungen. In den Checks beginnen Sie ohne Hilfe.',layers:['Erster Schritt','Selbst ergänzen'],placeholder:'Je …'}
+    ],
+    facts:['Einzelarbeit','Ohne Ton','Zwei Lernchecks'], tags:['être','Verben','Vergangenheit','Gegenwart','Bahnhof'],
+    visual:{number:'51',phraseA:'Tu arrives quand ?',phraseB:'À huit heures.'},heroLogo:'module/woche-44/assets/BFF.png',
+    missionList:[
+      {id:1,anchor:'einstieg',title:'Start oder Ziel?',description:'Lesen Sie die Nachricht von Noé. Entscheiden Sie, wo seine Fahrt beginnt.',time:'5 Min.',form:'Einzelarbeit'},
+      {id:2,anchor:'szenen',title:'17 Verben in fünf Szenen',description:'Entdecken Sie die Bedeutungen und rufen Sie Verben aus dem Gedächtnis ab.',time:'17 Min.',form:'Einzelarbeit'},
+      {id:3,anchor:'present',title:'Das Présent bilden',description:'Ergänzen Sie Verbformen und schreiben Sie mit einer Fahrkarte eine Nachricht.',time:'13 Min.',form:'Einzelarbeit'},
+      {id:4,anchor:'check-a',title:'Lerncheck A · Die Abholung',description:'Klären Sie eine neue Verabredung im Présent.',time:'10 Min.',form:'Einzelarbeit'},
+      {id:5,anchor:'aufbau',title:'Gestern am Bahnhof',description:'Bauen Sie das Passé composé mit être Schritt für Schritt auf.',time:'11 Min.',form:'Einzelarbeit'},
+      {id:6,anchor:'formen',title:'Das Partizip anpassen',description:'Finden Sie die passende Endung für eine oder mehrere Personen.',time:'13 Min.',form:'Einzelarbeit'},
+      {id:7,anchor:'nachrichten',title:'Von gestern berichten',description:'Schreiben Sie ganze Verbgruppen in kurzen Nachrichten.',time:'11 Min.',form:'Einzelarbeit'},
+      {id:8,anchor:'check-b',title:'Lerncheck B · Die Rückfahrt',description:'Vergleichen Sie zwei Nachrichten und korrigieren Sie einen Bericht.',time:'10 Min.',form:'Einzelarbeit'}
+    ],
+    navigation:{training:'#training',more:[['Mein Lernstand','#bilanz'],['Nach zwei Tagen','#tag2'],['Nach sieben Tagen','#tag7'],['Perspektivwechsel','#extra']]},
+    training:[
+      {id:'cards',anchor:'training',title:'Meine Verben',subtitle:'Freie Auswahl',description:'Wählen Sie ein Verb und üben Sie Bedeutung, Présent oder Passé composé.',icon:'cards',color:'sky',time:'3–5 Min.'},
+      {id:'reaction',anchor:'tag2',title:'Nach zwei Tagen',subtitle:'Erinnern',description:'Rufen Sie die Formen ohne Vorlage ab.',icon:'bolt',color:'mint',time:'3–5 Min.'},
+      {id:'expert',anchor:'tag7',title:'Nach sieben Tagen',subtitle:'Gemischte Runde',description:'Wenden Sie die Verben in neuen Sätzen an.',icon:'cards',color:'coral',time:'3–5 Min.'},
+      {id:'extra',anchor:'extra',title:'Perspektivwechsel',subtitle:'Vertiefung',description:'Wechseln Sie den Standort und unterscheiden Sie zwei Bedeutungen.',icon:'bolt',color:'violet',time:'5 Min.'}
+    ]
+  },
+  {
     id: 'woche-50-2026', week: 50, schoolYear: '2026/27', topicId: 'calendrier-projet-2026',
     title: 'Ça, c’est nous !', subtitle: 'Den französischen Beitrag fertigstellen',
     description: 'Stellen Sie Ihren Beitrag fertig, proben Sie beide Rollen und überarbeiten Sie eine Stelle. Geben Sie die Endfassung im Franzteam in der Aufgabe «Abgabe Franzprojekt» ab.',
     homeLead: 'Heute wird aus Ihrem Entwurf ein ganzer Beitrag. Abgabe ist am Montagabend, 14. Dezember 2026.',
-    status: 'current', href: 'module/woche-50/', duration: '90 Minuten', missions: 7, ownTraining: true,
+    status: 'previous', href: 'module/woche-50/', duration: '90 Minuten', missions: 7, ownTraining: true,
     get storageKey() {
       return window.FRANZ_MODULES.find(item => item.week === 48).storageKey.replace('W48_', 'W50_');
     },
@@ -591,7 +623,7 @@ window.addEventListener('DOMContentLoaded', () => setTimeout(() => {
   if (cardA) cardA.textContent = current.visual?.phraseA || 'Bonjour !';
   if (cardB) cardB.textContent = current.visual?.phraseB || 'Ça va ?';
   const demo = document.querySelector('.exercise-example small');
-  if (demo) demo.textContent = current.week === 47 ? 'Beispiel aus dem Uhrzeitentraining' : 'Beispiel aus «Qui suis-je ?»';
+  if (demo) demo.textContent = current.week === 51 ? 'Beispiel aus Woche 51' : current.week === 47 ? 'Beispiel aus dem Uhrzeitentraining' : 'Beispiel aus «Qui suis-je ?»';
 
   const coming = document.querySelector('.coming-card');
   if (coming) {
